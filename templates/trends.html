@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Season trends · FPL Manager{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Page 3</p>
+  <h2>Season trend for the top fantasy players</h2>
+  <p>Weekly and cumulative points for the current overall leaders, using match-by-match FPL history.</p>
+</section>
+
+<section class="card chart-card">
+  <div class="chart-toolbar">
+    <button type="button" class="chart-toggle active" data-mode="cumulative">Cumulative points</button>
+    <button type="button" class="chart-toggle" data-mode="weekly">Weekly points</button>
+  </div>
+  <canvas id="trend-chart" height="120"></canvas>
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Club</th>
+        <th>Pos</th>
+        <th>Price</th>
+        <th>Form</th>
+        <th>Total</th>
+        {% for gw in trends.gameweeks %}
+        <th>GW{{ gw }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for player in trends.players %}
+      <tr>
+        <td class="club"><strong>{{ player.name }}</strong></td>
+        <td>{{ player.team }}</td>
+        <td>{{ player.position }}</td>
+        <td>£{{ "%.1f"|format(player.price) }}</td>
+        <td>{{ player.form }}</td>
+        <td class="pts">{{ player.total_points }}</td>
+        {% for points in player.weekly %}
+        <td>{{ points }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.TREND_DATA = {{ trends | tojson }};
+</script>
+<script src="{{ asset_prefix }}/js/trends.js"></script>
+{% endblock %}

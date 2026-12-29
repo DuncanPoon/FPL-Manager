@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Match predictions · FPL Manager{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Page 4</p>
+  <h2>Predicted scores for Gameweek {{ next_gw }}</h2>
+  <p>A Poisson model estimates each side’s expected goals from home and away attack and defence, then picks the most likely scoreline.</p>
+</section>
+
+<section class="match-grid">
+  {% for match in predictions %}
+  <article class="card match-card">
+    <p class="kickoff">{{ match.kickoff_time | utc }}</p>
+    <div class="scoreline">
+      <div>
+        <strong>{{ match.home }}</strong>
+        <span>xG {{ match.expected_home_goals }}</span>
+      </div>
+      <div class="score">{{ match.predicted_home }} – {{ match.predicted_away }}</div>
+      <div>
+        <strong>{{ match.away }}</strong>
+        <span>xG {{ match.expected_away_goals }}</span>
+      </div>
+    </div>
+    <div class="prob-row">
+      <span>Home {{ match.home_win_pct }}%</span>
+      <span>Draw {{ match.draw_pct }}%</span>
+      <span>Away {{ match.away_win_pct }}%</span>
+    </div>
+    <p class="muted">Most likely score chance: {{ match.score_probability }}%</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

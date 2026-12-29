@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player predictions · FPL Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+  
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">PL</span>
+        <div>
+          <p class="brand-kicker">2026/27 season</p>
+          <h1>FPL Manager</h1>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="index.html" class="">Standings</a>
+        <a href="gameweek.html" class="">Last week</a>
+        <a href="trends.html" class="">Season trends</a>
+        <a href="matches.html" class="">Match predictions</a>
+        <a href="players.html" class="active">Player predictions</a>
+      </nav>
+    </header>
+
+    <section class="status-bar">
+      <span>Last finished: GW 17</span>
+      <span>Next deadline: GW 18 · 29 Dec 2026, 18:00 UTC</span>
+      <span>Data loaded: 29 Dec 2026, 12:47 UTC</span>
+    </section>
+
+    <main>
+      
+<section class="hero">
+  <p class="eyebrow">Page 5</p>
+  <h2>Players predicted to score high in Gameweek 18</h2>
+  <p>A ridge regression model uses recent points, minutes, expected goals, fixture difficulty, venue, and availability. Last-gameweek holdout MAE: 1.164 points.</p>
+</section>
+
+<section class="split-grid captains">
+  
+  <article class="card captain-card">
+    <p class="eyebrow">Captain shortlist 1</p>
+    <h3>Haaland</h3>
+    <p>MCI · FWD · EVE (A)</p>
+    <strong>5.96 pts</strong>
+  </article>
+  
+  <article class="card captain-card">
+    <p class="eyebrow">Captain shortlist 2</p>
+    <h3>B.Fernandes</h3>
+    <p>MUN · MID · SUN (H)</p>
+    <strong>5.63 pts</strong>
+  </article>
+  
+  <article class="card captain-card">
+    <p class="eyebrow">Captain shortlist 3</p>
+    <h3>Barnes</h3>
+    <p>NEW · MID · NFO (H)</p>
+    <strong>5.23 pts</strong>
+  </article>
+  
+  <article class="card captain-card">
+    <p class="eyebrow">Captain shortlist 4</p>
+    <h3>Calvert-Lewin</h3>
+    <p>LEE · FWD · HUL (A)</p>
+    <strong>4.99 pts</strong>
+  </article>
+  
+  <article class="card captain-card">
+    <p class="eyebrow">Captain shortlist 5</p>
+    <h3>Groß</h3>
+    <p>BHA · MID · TOT (A)</p>
+    <strong>4.84 pts</strong>
+  </article>
+  
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Player</th>
+        <th>Club</th>
+        <th>Pos</th>
+        <th>Price</th>
+        <th>Fixture</th>
+        <th>Form</th>
+        <th>FPL ep_next</th>
+        <th>Status</th>
+        <th>Predicted</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>1</td>
+        <td class="club"><strong>Haaland</strong></td>
+        <td>MCI</td>
+        <td>FWD</td>
+        <td>£15.9</td>
+        <td>EVE (A)</td>
+        <td>9.0</td>
+        <td>9.0</td>
+        <td>Available</td>
+        <td class="pts">5.96</td>
+      </tr>
+      
+      <tr>
+        <td>2</td>
+        <td class="club"><strong>B.Fernandes</strong></td>
+        <td>MUN</td>
+        <td>MID</td>
+        <td>£11.7</td>
+        <td>SUN (H)</td>
+        <td>8.2</td>
+        <td>8.2</td>
+        <td>Available</td>
+        <td class="pts">5.63</td>
+      </tr>
+      
+      <tr>
+        <td>3</td>
+        <td class="club"><strong>Barnes</strong></td>
+        <td>NEW</td>
+        <td>MID</td>
+        <td>£6.7</td>
+        <td>NFO (H)</td>
+        <td>8.2</td>
+        <td>8.2</td>
+        <td>Available</td>
+        <td class="pts">5.23</td>
+      </tr>
+      
+      <tr>
+        <td>4</td>
+        <td class="club"><strong>Calvert-Lewin</strong></td>
+        <td>LEE</td>
+        <td>FWD</td>
+        <td>£6.5</td>
+        <td>HUL (A)</td>
+        <td>6.0</td>
+        <td>6.0</td>
+        <td>Available</td>
+        <td class="pts">4.99</td>
+      </tr>
+      
+      <tr>
+        <td>5</td>
+        <td class="club"><strong>Groß</strong></td>
+        <td>BHA</td>
+        <td>MID</td>
+        <td>£6.4</td>
+        <td>TOT (A)</td>
+        <td>4.8</td>
+        <td>4.8</td>
+        <td>Available</td>
+        <td class="pts">4.84</td>
+      </tr>
+      
+      <tr>
+        <td>6</td>
+        <td class="club"><strong>Hume</strong></td>
+        <td>SUN</td>
+        <td>DEF</td>
+        <td>£4.2</td>
+        <td>MUN (A)</td>
+        <td>5.8</td>
+        <td>5.8</td>
+        <td>Available</td>
+        <td class="pts">4.62</td>
+      </tr>
+      
+      <tr>
+        <td>7</td>
+        <td class="club"><strong>De Cuyper</strong></td>
+        <td>BHA</td>
+        <td>DEF</td>
+        <td>£5.8</td>
+        <td>TOT (A)</td>
+        <td>6.5</td>
+        <td>6.5</td>
+        <td>Available</td>
+        <td class="pts">4.5</td>
+      </tr>
+      
+      <tr>
+        <td>8</td>
+        <td class="club"><strong>Neto</strong></td>
+        <td>CHE</td>
+        <td>MID</td>
+        <td>£6.6</td>
+        <td>IPS (A)</td>
+        <td>4.8</td>
+        <td>4.8</td>
+        <td>Available</td>
+        <td class="pts">4.44</td>
+      </tr>
+      
+      <tr>
+        <td>9</td>
+        <td class="club"><strong>Gibbs-White</strong></td>
+        <td>NFO</td>
+        <td>MID</td>
+        <td>£7.9</td>
+        <td>NEW (A)</td>
+        <td>3.4</td>
+        <td>3.4</td>
+        <td>Available</td>
+        <td class="pts">4.42</td>
+      </tr>
+      
+      <tr>
+        <td>10</td>
+        <td class="club"><strong>Ødegaard</strong></td>
+        <td>ARS</td>
+        <td>MID</td>
+        <td>£6.8</td>
+        <td>FUL (A)</td>
+        <td>4.7</td>
+        <td>4.7</td>
+        <td>Available</td>
+        <td class="pts">4.35</td>
+      </tr>
+      
+      <tr>
+        <td>11</td>
+        <td class="club"><strong>N.Jackson</strong></td>
+        <td>AVL</td>
+        <td>FWD</td>
+        <td>£7.0</td>
+        <td>LIV (H)</td>
+        <td>6.8</td>
+        <td>6.8</td>
+        <td>Available</td>
+        <td class="pts">4.28</td>
+      </tr>
+      
+      <tr>
+        <td>12</td>
+        <td class="club"><strong>Rogers</strong></td>
+        <td>CHE</td>
+        <td>MID</td>
+        <td>£8.1</td>
+        <td>IPS (A)</td>
+        <td>4.4</td>
+        <td>4.4</td>
+        <td>Available</td>
+        <td class="pts">4.23</td>
+      </tr>
+      
+      <tr>
+        <td>13</td>
+        <td class="club"><strong>Gomez</strong></td>
+        <td>BHA</td>
+        <td>MID</td>
+        <td>£5.1</td>
+        <td>TOT (A)</td>
+        <td>6.2</td>
+        <td>6.2</td>
+        <td>Available</td>
+        <td class="pts">4.16</td>
+      </tr>
+      
+      <tr>
+        <td>14</td>
+        <td class="club"><strong>Silva</strong></td>
+        <td>BOU</td>
+        <td>DEF</td>
+        <td>£5.3</td>
+        <td>CRY (A)</td>
+        <td>4.7</td>
+        <td>4.7</td>
+        <td>Available</td>
+        <td class="pts">4.13</td>
+      </tr>
+      
+      <tr>
+        <td>15</td>
+        <td class="club"><strong>Szoboszlai</strong></td>
+        <td>LIV</td>
+        <td>MID</td>
+        <td>£6.9</td>
+        <td>AVL (A)</td>
+        <td>3.8</td>
+        <td>3.8</td>
+        <td>Available</td>
+        <td class="pts">4.13</td>
+      </tr>
+      
+      <tr>
+        <td>16</td>
+        <td class="club"><strong>Hill</strong></td>
+        <td>BOU</td>
+        <td>DEF</td>
+        <td>£6.0</td>
+        <td>CRY (A)</td>
+        <td>5.0</td>
+        <td>5.0</td>
+        <td>Available</td>
+        <td class="pts">4.08</td>
+      </tr>
+      
+      <tr>
+        <td>17</td>
+        <td class="club"><strong>Wirtz</strong></td>
+        <td>LIV</td>
+        <td>MID</td>
+        <td>£8.1</td>
+        <td>AVL (A)</td>
+        <td>4.4</td>
+        <td>4.4</td>
+        <td>Available</td>
+        <td class="pts">4.05</td>
+      </tr>
+      
+      <tr>
+        <td>18</td>
+        <td class="club"><strong>Vuskovic</strong></td>
+        <td>BHA</td>
+        <td>DEF</td>
+        <td>£5.6</td>
+        <td>TOT (A)</td>
+        <td>5.5</td>
+        <td>5.5</td>
+        <td>Available</td>
+        <td class="pts">4.04</td>
+      </tr>
+      
+      <tr>
+        <td>19</td>
+        <td class="club"><strong>Palmer</strong></td>
+        <td>CHE</td>
+        <td>MID</td>
+        <td>£9.5</td>
+        <td>IPS (A)</td>
+        <td>4.2</td>
+        <td>4.2</td>
+        <td>Available</td>
+        <td class="pts">4.03</td>
+      </tr>
+      
+      <tr>
+        <td>20</td>
+        <td class="club"><strong>Dewsbury-Hall</strong></td>
+        <td>EVE</td>
+        <td>MID</td>
+        <td>£6.6</td>
+        <td>MCI (H)</td>
+        <td>3.4</td>
+        <td>3.4</td>
+        <td>Available</td>
+        <td class="pts">4.03</td>
+      </tr>
+      
+      <tr>
+        <td>21</td>
+        <td class="club"><strong>O&#39;Nien</strong></td>
+        <td>SUN</td>
+        <td>DEF</td>
+        <td>£3.9</td>
+        <td>MUN (A)</td>
+        <td>5.5</td>
+        <td>5.5</td>
+        <td>Available</td>
+        <td class="pts">4.0</td>
+      </tr>
+      
+      <tr>
+        <td>22</td>
+        <td class="club"><strong>Verbruggen</strong></td>
+        <td>BHA</td>
+        <td>GKP</td>
+        <td>£5.0</td>
+        <td>TOT (A)</td>
+        <td>6.3</td>
+        <td>6.3</td>
+        <td>Available</td>
+        <td class="pts">3.96</td>
+      </tr>
+      
+      <tr>
+        <td>23</td>
+        <td class="club"><strong>Mukiele</strong></td>
+        <td>SUN</td>
+        <td>DEF</td>
+        <td>£5.3</td>
+        <td>MUN (A)</td>
+        <td>4.8</td>
+        <td>4.8</td>
+        <td>Available</td>
+        <td class="pts">3.96</td>
+      </tr>
+      
+      <tr>
+        <td>24</td>
+        <td class="club"><strong>Mbeumo</strong></td>
+        <td>MUN</td>
+        <td>MID</td>
+        <td>£7.5</td>
+        <td>SUN (H)</td>
+        <td>3.4</td>
+        <td>3.4</td>
+        <td>Available</td>
+        <td class="pts">3.96</td>
+      </tr>
+      
+      <tr>
+        <td>25</td>
+        <td class="club"><strong>Hall</strong></td>
+        <td>NEW</td>
+        <td>DEF</td>
+        <td>£5.2</td>
+        <td>NFO (H)</td>
+        <td>5.3</td>
+        <td>5.3</td>
+        <td>Available</td>
+        <td class="pts">3.89</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<section class="split-grid">
+  
+  <article class="card">
+    <h3>Top GKP</h3>
+    <ol>
+      
+      <li><span>Verbruggen · TOT (A)</span><strong>3.96</strong></li>
+      
+      <li><span>Tzolakis · LEE (H)</span><strong>3.71</strong></li>
+      
+      <li><span>Trafford · HUL (A)</span><strong>3.52</strong></li>
+      
+      <li><span>Horníček · NFO (H)</span><strong>3.35</strong></li>
+      
+      <li><span>Raya · FUL (A)</span><strong>3.35</strong></li>
+      
+      <li><span>Roefs · MUN (A)</span><strong>3.32</strong></li>
+      
+      <li><span>Petrović · CRY (A)</span><strong>3.31</strong></li>
+      
+      <li><span>Suzuki · LIV (H)</span><strong>3.3</strong></li>
+      
+    </ol>
+  </article>
+  
+  <article class="card">
+    <h3>Top DEF</h3>
+    <ol>
+      
+      <li><span>Hume · MUN (A)</span><strong>4.62</strong></li>
+      
+      <li><span>De Cuyper · TOT (A)</span><strong>4.5</strong></li>
+      
+      <li><span>Silva · CRY (A)</span><strong>4.13</strong></li>
+      
+      <li><span>Hill · CRY (A)</span><strong>4.08</strong></li>
+      
+      <li><span>Vuskovic · TOT (A)</span><strong>4.04</strong></li>
+      
+      <li><span>O&#39;Nien · MUN (A)</span><strong>4.0</strong></li>
+      
+      <li><span>Mukiele · MUN (A)</span><strong>3.96</strong></li>
+      
+      <li><span>Hall · NFO (H)</span><strong>3.89</strong></li>
+      
+    </ol>
+  </article>
+  
+  <article class="card">
+    <h3>Top MID</h3>
+    <ol>
+      
+      <li><span>B.Fernandes · SUN (H)</span><strong>5.63</strong></li>
+      
+      <li><span>Barnes · NFO (H)</span><strong>5.23</strong></li>
+      
+      <li><span>Groß · TOT (A)</span><strong>4.84</strong></li>
+      
+      <li><span>Neto · IPS (A)</span><strong>4.44</strong></li>
+      
+      <li><span>Gibbs-White · NEW (A)</span><strong>4.42</strong></li>
+      
+      <li><span>Ødegaard · FUL (A)</span><strong>4.35</strong></li>
+      
+      <li><span>Rogers · IPS (A)</span><strong>4.23</strong></li>
+      
+      <li><span>Gomez · TOT (A)</span><strong>4.16</strong></li>
+      
+    </ol>
+  </article>
+  
+  <article class="card">
+    <h3>Top FWD</h3>
+    <ol>
+      
+      <li><span>Haaland · EVE (A)</span><strong>5.96</strong></li>
+      
+      <li><span>Calvert-Lewin · HUL (A)</span><strong>4.99</strong></li>
+      
+      <li><span>N.Jackson · LIV (H)</span><strong>4.28</strong></li>
+      
+      <li><span>Thomas-Asante · BRE (H)</span><strong>3.82</strong></li>
+      
+      <li><span>Thiago · COV (A)</span><strong>3.79</strong></li>
+      
+      <li><span>Isak · AVL (A)</span><strong>3.73</strong></li>
+      
+      <li><span>Barry · MCI (H)</span><strong>3.7</strong></li>
+      
+      <li><span>Havertz · FUL (A)</span><strong>3.61</strong></li>
+      
+    </ol>
+  </article>
+  
+</section>
+
+    </main>
+
+    <footer class="site-footer">
+      Predictions are model estimates from public FPL data. They are not official Premier League or FPL advice.
+    </footer>
+  </div>
+  
+</body>
+</html>

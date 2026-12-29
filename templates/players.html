@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Player predictions · FPL Manager{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Page 5</p>
+  <h2>Players predicted to score high in Gameweek {{ predictions.gameweek }}</h2>
+  <p>A ridge regression model uses recent points, minutes, expected goals, fixture difficulty, venue, and availability. Last-gameweek holdout MAE: {{ predictions.metrics.mae }} points.</p>
+</section>
+
+<section class="split-grid captains">
+  {% for row in predictions.captains %}
+  <article class="card captain-card">
+    <p class="eyebrow">Captain shortlist {{ loop.index }}</p>
+    <h3>{{ row.name }}</h3>
+    <p>{{ row.team }} · {{ row.position }} · {{ row.fixture }}</p>
+    <strong>{{ row.predicted_points }} pts</strong>
+  </article>
+  {% endfor %}
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Player</th>
+        <th>Club</th>
+        <th>Pos</th>
+        <th>Price</th>
+        <th>Fixture</th>
+        <th>Form</th>
+        <th>FPL ep_next</th>
+        <th>Status</th>
+        <th>Predicted</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in predictions.top %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td class="club"><strong>{{ row.name }}</strong></td>
+        <td>{{ row.team }}</td>
+        <td>{{ row.position }}</td>
+        <td>£{{ "%.1f"|format(row.price) }}</td>
+        <td>{{ row.fixture }}</td>
+        <td>{{ row.form }}</td>
+        <td>{{ row.ep_next }}</td>
+        <td>{{ row.status }}</td>
+        <td class="pts">{{ row.predicted_points }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<section class="split-grid">
+  {% for position, rows in predictions.by_position.items() %}
+  <article class="card">
+    <h3>Top {{ position }}</h3>
+    <ol>
+      {% for row in rows %}
+      <li><span>{{ row.name }} · {{ row.fixture }}</span><strong>{{ row.predicted_points }}</strong></li>
+      {% endfor %}
+    </ol>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

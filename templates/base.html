@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}FPL Manager{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ asset_prefix }}/css/style.css" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">PL</span>
+        <div>
+          <p class="brand-kicker">2026/27 season</p>
+          <h1>FPL Manager</h1>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="{{ home_href }}" class="{% if current_page == 'standings' %}active{% endif %}">Standings</a>
+        <a href="{{ gameweek_href }}" class="{% if current_page == 'gameweek' %}active{% endif %}">Last week</a>
+        <a href="{{ trends_href }}" class="{% if current_page == 'trends' %}active{% endif %}">Season trends</a>
+        <a href="{{ matches_href }}" class="{% if current_page == 'matches' %}active{% endif %}">Match predictions</a>
+        <a href="{{ players_href }}" class="{% if current_page == 'players' %}active{% endif %}">Player predictions</a>
+      </nav>
+    </header>
+
+    <section class="status-bar">
+      <span>Last finished: GW {{ last_finished_gw }}</span>
+      <span>Next deadline: GW {{ next_gw }} · {{ next_deadline | utc }}</span>
+      <span>Data loaded: {{ (refreshed_at or loaded_at) | utc }}</span>
+    </section>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      Predictions are model estimates from public FPL data. They are not official Premier League or FPL advice.
+    </footer>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

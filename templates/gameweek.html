@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Gameweek {{ summary.gameweek }} leaders · FPL Manager{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Page 2</p>
+  <h2>Top fantasy players in Gameweek {{ summary.gameweek }}</h2>
+  <p>Only the highest scorers from the previous match week are shown, with minutes, goals, assists, bonus, and expected goals.</p>
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Player</th>
+        <th>Club</th>
+        <th>Pos</th>
+        <th>Min</th>
+        <th>G</th>
+        <th>A</th>
+        <th>CS</th>
+        <th>Bonus</th>
+        <th>xG</th>
+        <th>xA</th>
+        <th>Pts</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in summary.top %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td class="club"><strong>{{ row.name }}</strong><span>{{ row.full_name }}</span></td>
+        <td>{{ row.team }}</td>
+        <td>{{ row.position }}</td>
+        <td>{{ row.minutes }}</td>
+        <td>{{ row.goals }}</td>
+        <td>{{ row.assists }}</td>
+        <td>{{ row.clean_sheets }}</td>
+        <td>{{ row.bonus }}</td>
+        <td>{{ "%.2f"|format(row.xg) }}</td>
+        <td>{{ "%.2f"|format(row.xa) }}</td>
+        <td class="pts">{{ row.points }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<section class="split-grid">
+  {% for position, rows in summary.by_position.items() %}
+  <article class="card">
+    <h3>Top {{ position }}</h3>
+    <ol>
+      {% for row in rows %}
+      <li><span>{{ row.name }} · {{ row.team }}</span><strong>{{ row.points }}</strong></li>
+      {% endfor %}
+    </ol>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

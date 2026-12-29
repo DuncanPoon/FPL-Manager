@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Season trends · FPL Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+  
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">PL</span>
+        <div>
+          <p class="brand-kicker">2026/27 season</p>
+          <h1>FPL Manager</h1>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="index.html" class="">Standings</a>
+        <a href="gameweek.html" class="">Last week</a>
+        <a href="trends.html" class="active">Season trends</a>
+        <a href="matches.html" class="">Match predictions</a>
+        <a href="players.html" class="">Player predictions</a>
+      </nav>
+    </header>
+
+    <section class="status-bar">
+      <span>Last finished: GW 17</span>
+      <span>Next deadline: GW 18 · 29 Dec 2026, 18:00 UTC</span>
+      <span>Data loaded: 29 Dec 2026, 12:47 UTC</span>
+    </section>
+
+    <main>
+      
+<section class="hero">
+  <p class="eyebrow">Page 3</p>
+  <h2>Season trend for the top fantasy players</h2>
+  <p>Weekly and cumulative points for the current overall leaders, using match-by-match FPL history.</p>
+</section>
+
+<section class="card chart-card">
+  <div class="chart-toolbar">
+    <button type="button" class="chart-toggle active" data-mode="cumulative">Cumulative points</button>
+    <button type="button" class="chart-toggle" data-mode="weekly">Weekly points</button>
+  </div>
+  <canvas id="trend-chart" height="120"></canvas>
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Club</th>
+        <th>Pos</th>
+        <th>Price</th>
+        <th>Form</th>
+        <th>Total</th>
+        
+        <th>GW1</th>
+        
+        <th>GW2</th>
+        
+        <th>GW3</th>
+        
+        <th>GW4</th>
+        
+        <th>GW5</th>
+        
+        <th>GW6</th>
+        
+        <th>GW7</th>
+        
+        <th>GW8</th>
+        
+        <th>GW9</th>
+        
+        <th>GW10</th>
+        
+        <th>GW11</th>
+        
+        <th>GW12</th>
+        
+        <th>GW13</th>
+        
+        <th>GW14</th>
+        
+        <th>GW15</th>
+        
+        <th>GW16</th>
+        
+        <th>GW17</th>
+        
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="club"><strong>Haaland</strong></td>
+        <td>MCI</td>
+        <td>FWD</td>
+        <td>£15.9</td>
+        <td>9.0</td>
+        <td class="pts">126</td>
+        
+        <td>2</td>
+        
+        <td>13</td>
+        
+        <td>9</td>
+        
+        <td>9</td>
+        
+        <td>6</td>
+        
+        <td>6</td>
+        
+        <td>13</td>
+        
+        <td>8</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>9</td>
+        
+        <td>8</td>
+        
+        <td>6</td>
+        
+        <td>6</td>
+        
+        <td>13</td>
+        
+        <td>12</td>
+        
+      </tr>
+      
+      <tr>
+        <td class="club"><strong>De Cuyper</strong></td>
+        <td>BHA</td>
+        <td>DEF</td>
+        <td>£5.8</td>
+        <td>6.5</td>
+        <td class="pts">115</td>
+        
+        <td>17</td>
+        
+        <td>0</td>
+        
+        <td>4</td>
+        
+        <td>11</td>
+        
+        <td>6</td>
+        
+        <td>15</td>
+        
+        <td>6</td>
+        
+        <td>1</td>
+        
+        <td>9</td>
+        
+        <td>6</td>
+        
+        <td>1</td>
+        
+        <td>2</td>
+        
+        <td>5</td>
+        
+        <td>6</td>
+        
+        <td>2</td>
+        
+        <td>14</td>
+        
+        <td>10</td>
+        
+      </tr>
+      
+      <tr>
+        <td class="club"><strong>Groß</strong></td>
+        <td>BHA</td>
+        <td>MID</td>
+        <td>£6.4</td>
+        <td>4.8</td>
+        <td class="pts">103</td>
+        
+        <td>2</td>
+        
+        <td>13</td>
+        
+        <td>1</td>
+        
+        <td>17</td>
+        
+        <td>14</td>
+        
+        <td>6</td>
+        
+        <td>5</td>
+        
+        <td>0</td>
+        
+        <td>2</td>
+        
+        <td>10</td>
+        
+        <td>4</td>
+        
+        <td>2</td>
+        
+        <td>3</td>
+        
+        <td>3</td>
+        
+        <td>10</td>
+        
+        <td>8</td>
+        
+        <td>3</td>
+        
+      </tr>
+      
+      <tr>
+        <td class="club"><strong>Vuskovic</strong></td>
+        <td>BHA</td>
+        <td>DEF</td>
+        <td>£5.6</td>
+        <td>5.5</td>
+        <td class="pts">103</td>
+        
+        <td>6</td>
+        
+        <td>0</td>
+        
+        <td>12</td>
+        
+        <td>6</td>
+        
+        <td>8</td>
+        
+        <td>8</td>
+        
+        <td>11</td>
+        
+        <td>1</td>
+        
+        <td>6</td>
+        
+        <td>12</td>
+        
+        <td>0</td>
+        
+        <td>1</td>
+        
+        <td>5</td>
+        
+        <td>9</td>
+        
+        <td>4</td>
+        
+        <td>6</td>
+        
+        <td>8</td>
+        
+      </tr>
+      
+      <tr>
+        <td class="club"><strong>Barnes</strong></td>
+        <td>NEW</td>
+        <td>MID</td>
+        <td>£6.7</td>
+        <td>8.2</td>
+        <td class="pts">100</td>
+        
+        <td>2</td>
+        
+        <td>3</td>
+        
+        <td>12</td>
+        
+        <td>2</td>
+        
+        <td>9</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>8</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>7</td>
+        
+        <td>9</td>
+        
+        <td>15</td>
+        
+        <td>2</td>
+        
+        <td>3</td>
+        
+        <td>18</td>
+        
+        <td>2</td>
+        
+      </tr>
+      
+      <tr>
+        <td class="club"><strong>Verbruggen</strong></td>
+        <td>BHA</td>
+        <td>GKP</td>
+        <td>£5.0</td>
+        <td>6.3</td>
+        <td class="pts">97</td>
+        
+        <td>6</td>
+        
+        <td>0</td>
+        
+        <td>3</td>
+        
+        <td>8</td>
+        
+        <td>6</td>
+        
+        <td>9</td>
+        
+        <td>6</td>
+        
+        <td>2</td>
+        
+        <td>11</td>
+        
+        <td>6</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>10</td>
+        
+        <td>9</td>
+        
+        <td>2</td>
+        
+        <td>8</td>
+        
+        <td>7</td>
+        
+      </tr>
+      
+      <tr>
+        <td class="club"><strong>B.Fernandes</strong></td>
+        <td>MUN</td>
+        <td>MID</td>
+        <td>£11.7</td>
+        <td>8.2</td>
+        <td class="pts">92</td>
+        
+        <td>2</td>
+        
+        <td>23</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>1</td>
+        
+        <td>1</td>
+        
+        <td>0</td>
+        
+        <td>2</td>
+        
+        <td>10</td>
+        
+        <td>2</td>
+        
+        <td>4</td>
+        
+        <td>1</td>
+        
+        <td>16</td>
+        
+        <td>3</td>
+        
+        <td>15</td>
+        
+        <td>6</td>
+        
+      </tr>
+      
+      <tr>
+        <td class="club"><strong>N.Jackson</strong></td>
+        <td>AVL</td>
+        <td>FWD</td>
+        <td>£7.0</td>
+        <td>6.8</td>
+        <td class="pts">92</td>
+        
+        <td>0</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>0</td>
+        
+        <td>6</td>
+        
+        <td>9</td>
+        
+        <td>2</td>
+        
+        <td>13</td>
+        
+        <td>9</td>
+        
+        <td>11</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>2</td>
+        
+        <td>1</td>
+        
+        <td>20</td>
+        
+        <td>2</td>
+        
+        <td>9</td>
+        
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      Predictions are model estimates from public FPL data. They are not official Premier League or FPL advice.
+    </footer>
+  </div>
+  
+<script>
+  window.TREND_DATA = {"gameweeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "players": [{"cumulative": [2, 15, 24, 33, 39, 45, 58, 66, 68, 70, 72, 81, 89, 95, 101, 114, 126], "form": 9.0, "id": 411, "minutes": [90, 90, 90, 90, 90, 79, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90], "name": "Haaland", "position": "FWD", "price": 15.9, "team": "MCI", "total_points": 126, "weekly": [2, 13, 9, 9, 6, 6, 13, 8, 2, 2, 2, 9, 8, 6, 6, 13, 12]}, {"cumulative": [17, 17, 21, 32, 38, 53, 59, 60, 69, 75, 76, 78, 83, 89, 91, 105, 115], "form": 6.5, "id": 115, "minutes": [77, 90, 76, 90, 90, 67, 90, 90, 71, 81, 90, 90, 69, 67, 90, 86, 80], "name": "De Cuyper", "position": "DEF", "price": 5.8, "team": "BHA", "total_points": 115, "weekly": [17, 0, 4, 11, 6, 15, 6, 1, 9, 6, 1, 2, 5, 6, 2, 14, 10]}, {"cumulative": [2, 15, 16, 33, 47, 53, 58, 58, 60, 70, 74, 76, 79, 82, 92, 100, 103], "form": 4.8, "id": 124, "minutes": [90, 90, 90, 90, 90, 90, 70, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90], "name": "Gro\u00df", "position": "MID", "price": 6.4, "team": "BHA", "total_points": 103, "weekly": [2, 13, 1, 17, 14, 6, 5, 0, 2, 10, 4, 2, 3, 3, 10, 8, 3]}, {"cumulative": [6, 6, 18, 24, 32, 40, 51, 52, 58, 70, 70, 71, 76, 85, 89, 95, 103], "form": 5.5, "id": 504, "minutes": [90, 90, 90, 77, 90, 90, 90, 90, 90, 90, 90, 43, 90, 90, 90, 90, 90], "name": "Vuskovic", "position": "DEF", "price": 5.6, "team": "BHA", "total_points": 103, "weekly": [6, 0, 12, 6, 8, 8, 11, 1, 6, 12, 0, 1, 5, 9, 4, 6, 8]}, {"cumulative": [2, 5, 17, 19, 28, 30, 32, 40, 42, 44, 51, 60, 75, 77, 80, 98, 100], "form": 8.2, "id": 453, "minutes": [90, 90, 90, 90, 90, 90, 90, 76, 90, 90, 90, 90, 90, 90, 75, 90, 84], "name": "Barnes", "position": "MID", "price": 6.7, "team": "NEW", "total_points": 100, "weekly": [2, 3, 12, 2, 9, 2, 2, 8, 2, 2, 7, 9, 15, 2, 3, 18, 2]}, {"cumulative": [6, 6, 9, 17, 23, 32, 38, 40, 51, 57, 59, 61, 71, 80, 82, 90, 97], "form": 6.3, "id": 109, "minutes": [90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90], "name": "Verbruggen", "position": "GKP", "price": 5.0, "team": "BHA", "total_points": 97, "weekly": [6, 0, 3, 8, 6, 9, 6, 2, 11, 6, 2, 2, 10, 9, 2, 8, 7]}, {"cumulative": [2, 25, 27, 29, 31, 32, 33, 33, 35, 45, 47, 51, 52, 68, 71, 86, 92], "form": 8.2, "id": 426, "minutes": [90, 90, 90, 90, 90, 90, 90, 0, 90, 90, 90, 90, 90, 90, 90, 90, 90], "name": "B.Fernandes", "position": "MID", "price": 11.7, "team": "MUN", "total_points": 92, "weekly": [2, 23, 2, 2, 2, 1, 1, 0, 2, 10, 2, 4, 1, 16, 3, 15, 6]}, {"cumulative": [0, 2, 4, 4, 10, 19, 21, 34, 43, 54, 56, 58, 60, 61, 81, 83, 92], "form": 6.8, "id": 166, "minutes": [0, 70, 84, 45, 87, 90, 90, 81, 90, 85, 72, 82, 73, 59, 90, 87, 76], "name": "N.Jackson", "position": "FWD", "price": 7.0, "team": "AVL", "total_points": 92, "weekly": [0, 2, 2, 0, 6, 9, 2, 13, 9, 11, 2, 2, 2, 1, 20, 2, 9]}]};
+</script>
+<script src="static/js/trends.js"></script>
+
+</body>
+</html>

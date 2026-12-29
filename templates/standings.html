@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Premier League Standings · FPL Manager{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Page 1</p>
+  <h2>Premier League standings</h2>
+  <p>Calculated from every finished Premier League fixture this season, including goal difference and recent form.</p>
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Club</th>
+        <th>P</th>
+        <th>W</th>
+        <th>D</th>
+        <th>L</th>
+        <th>GF</th>
+        <th>GA</th>
+        <th>GD</th>
+        <th>Pts</th>
+        <th>Form</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in standings %}
+      <tr class="{% if row.position <= 4 %}top-four{% elif row.position >= 18 %}relegation{% endif %}">
+        <td>{{ row.position }}</td>
+        <td class="club">
+          <strong>{{ row.name }}</strong>
+          <span>{{ row.short_name }}</span>
+        </td>
+        <td>{{ row.played }}</td>
+        <td>{{ row.win }}</td>
+        <td>{{ row.draw }}</td>
+        <td>{{ row.loss }}</td>
+        <td>{{ row.gf }}</td>
+        <td>{{ row.ga }}</td>
+        <td>{{ row.gd }}</td>
+        <td class="pts">{{ row.points }}</td>
+        <td class="form">
+          {% for result in row.form %}
+          <span class="pill pill-{{ result }}">{{ result }}</span>
+          {% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

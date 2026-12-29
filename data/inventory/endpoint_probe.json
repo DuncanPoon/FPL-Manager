@@ -1,0 +1,2481 @@
+{
+  "fetched_at": "2026-12-29T10:43:53.516545+00:00",
+  "base_url": "https://fantasy.premierleague.com/api/",
+  "season_context": {
+    "players": 691,
+    "teams": 20,
+    "events": 38,
+    "current_event": {
+      "id": 17,
+      "name": "Gameweek 17",
+      "deadline_time": "2026-12-26T11:00:00Z",
+      "release_time": null,
+      "average_entry_score": 60,
+      "finished": true,
+      "data_checked": true,
+      "highest_scoring_entry": 5033495,
+      "deadline_time_epoch": 1798282800,
+      "deadline_time_game_offset": 0,
+      "highest_score": 136,
+      "is_previous": false,
+      "is_current": true,
+      "is_next": false,
+      "cup_leagues_created": true,
+      "h2h_ko_matches_created": true,
+      "can_enter": false,
+      "can_manage": false,
+      "released": true,
+      "ranked_count": 11422335,
+      "overrides": {
+        "rules": {},
+        "scoring": {},
+        "element_types": [],
+        "pick_multiplier": null
+      },
+      "chip_plays": [
+        {
+          "chip_name": "bboost",
+          "num_played": 412125
+        },
+        {
+          "chip_name": "freehit",
+          "num_played": 308430
+        },
+        {
+          "chip_name": "wildcard",
+          "num_played": 202579
+        },
+        {
+          "chip_name": "3xc",
+          "num_played": 225092
+        }
+      ],
+      "most_selected": 411,
+      "most_transferred_in": 165,
+      "top_element": 165,
+      "top_element_info": {
+        "id": 165,
+        "points": 17
+      },
+      "transfers_made": 12014981,
+      "most_captained": 411,
+      "most_vice_captained": 1
+    },
+    "previous_event": {
+      "id": 16,
+      "name": "Gameweek 16",
+      "deadline_time": "2026-12-19T11:00:00Z",
+      "release_time": null,
+      "average_entry_score": 68,
+      "finished": true,
+      "data_checked": true,
+      "highest_scoring_entry": 8236386,
+      "deadline_time_epoch": 1797678000,
+      "deadline_time_game_offset": 0,
+      "highest_score": 155,
+      "is_previous": true,
+      "is_current": false,
+      "is_next": false,
+      "cup_leagues_created": true,
+      "h2h_ko_matches_created": true,
+      "can_enter": false,
+      "can_manage": false,
+      "released": true,
+      "ranked_count": 11391204,
+      "overrides": {
+        "rules": {},
+        "scoring": {},
+        "element_types": [],
+        "pick_multiplier": null
+      },
+      "chip_plays": [
+        {
+          "chip_name": "bboost",
+          "num_played": 374590
+        },
+        {
+          "chip_name": "freehit",
+          "num_played": 165107
+        },
+        {
+          "chip_name": "wildcard",
+          "num_played": 109706
+        },
+        {
+          "chip_name": "3xc",
+          "num_played": 574561
+        }
+      ],
+      "most_selected": 411,
+      "most_transferred_in": 15,
+      "top_element": 453,
+      "top_element_info": {
+        "id": 453,
+        "points": 18
+      },
+      "transfers_made": 9297576,
+      "most_captained": 411,
+      "most_vice_captained": 1
+    },
+    "next_event": {
+      "id": 18,
+      "name": "Gameweek 18",
+      "deadline_time": "2026-12-29T18:00:00Z",
+      "release_time": null,
+      "average_entry_score": 0,
+      "finished": false,
+      "data_checked": false,
+      "highest_scoring_entry": null,
+      "deadline_time_epoch": 1798567200,
+      "deadline_time_game_offset": 0,
+      "highest_score": null,
+      "is_previous": false,
+      "is_current": false,
+      "is_next": true,
+      "cup_leagues_created": true,
+      "h2h_ko_matches_created": true,
+      "can_enter": true,
+      "can_manage": true,
+      "released": true,
+      "ranked_count": 0,
+      "overrides": {
+        "rules": {},
+        "scoring": {},
+        "element_types": [],
+        "pick_multiplier": null
+      },
+      "chip_plays": [],
+      "most_selected": null,
+      "most_transferred_in": null,
+      "top_element": null,
+      "top_element_info": null,
+      "transfers_made": 0,
+      "most_captained": null,
+      "most_vice_captained": null
+    },
+    "finished_event_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "sample_player_id": 411,
+    "sample_manager_id": 263770,
+    "total_fpl_managers": 11498940
+  },
+  "endpoints": [
+    {
+      "path": "bootstrap-static/",
+      "url": "https://fantasy.premierleague.com/api/bootstrap-static/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 150,
+      "bytes": 1858852,
+      "content_type": "application/json",
+      "cache_control": "max-age=300, stale-while-revalidate=3600, stale-if-error=3600",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "chips",
+          "contests",
+          "element_stats",
+          "element_types",
+          "elements",
+          "events",
+          "game_config",
+          "game_settings",
+          "phases",
+          "teams",
+          "total_players"
+        ],
+        "fields": {
+          "chips": {
+            "type": "list",
+            "length": 8,
+            "item_keys": [
+              "chip_type",
+              "id",
+              "name",
+              "number",
+              "overrides",
+              "start_event",
+              "stop_event"
+            ]
+          },
+          "contests": {
+            "type": "list",
+            "length": 4,
+            "item_keys": [
+              "id",
+              "league",
+              "name",
+              "order",
+              "phase",
+              "show_from_event",
+              "show_to_event",
+              "slug"
+            ]
+          },
+          "events": {
+            "type": "list",
+            "length": 38,
+            "item_keys": [
+              "average_entry_score",
+              "can_enter",
+              "can_manage",
+              "chip_plays",
+              "cup_leagues_created",
+              "data_checked",
+              "deadline_time",
+              "deadline_time_epoch",
+              "deadline_time_game_offset",
+              "finished",
+              "h2h_ko_matches_created",
+              "highest_score",
+              "highest_scoring_entry",
+              "id",
+              "is_current",
+              "is_next",
+              "is_previous",
+              "most_captained",
+              "most_selected",
+              "most_transferred_in",
+              "most_vice_captained",
+              "name",
+              "overrides",
+              "ranked_count",
+              "release_time",
+              "released",
+              "top_element",
+              "top_element_info",
+              "transfers_made"
+            ]
+          },
+          "game_settings": {
+            "type": "object",
+            "keys": [
+              "cup_qualifying_method",
+              "cup_start_event_id",
+              "cup_stop_event_id",
+              "cup_type",
+              "element_sell_at_purchase_price",
+              "featured_entries",
+              "league_h2h_tiebreak_stats",
+              "league_join_private_max",
+              "league_join_public_max",
+              "league_ko_first_instead_of_random",
+              "league_max_ko_rounds_private_h2h",
+              "league_max_size_private_h2h",
+              "league_max_size_public_classic",
+              "league_max_size_public_h2h",
+              "league_points_h2h_draw",
+              "league_points_h2h_lose",
+              "league_points_h2h_win",
+              "league_prefix_public",
+              "max_extra_free_transfers",
+              "percentile_ranks",
+              "squad_special_max",
+              "squad_special_min",
+              "squad_squadplay",
+              "squad_squadsize",
+              "squad_team_limit",
+              "squad_total_spend",
+              "stats_form_days",
+              "sys_vice_captain_enabled",
+              "timezone",
+              "transfers_cap",
+              "transfers_sell_on_fee",
+              "ui_currency_multiplier",
+              "ui_special_shirt_exclusions",
+              "ui_use_special_shirts",
+              "underdog_differential"
+            ]
+          },
+          "game_config": {
+            "type": "object",
+            "keys": [
+              "rules",
+              "scoring",
+              "settings",
+              "status"
+            ]
+          },
+          "phases": {
+            "type": "list",
+            "length": 12,
+            "item_keys": [
+              "highest_score",
+              "id",
+              "name",
+              "start_event",
+              "stop_event"
+            ]
+          },
+          "teams": {
+            "type": "list",
+            "length": 20,
+            "item_keys": [
+              "code",
+              "draw",
+              "form",
+              "id",
+              "link_url",
+              "loss",
+              "name",
+              "played",
+              "points",
+              "position",
+              "pulse_id",
+              "short_name",
+              "strength",
+              "strength_attack_away",
+              "strength_attack_home",
+              "strength_defence_away",
+              "strength_defence_home",
+              "strength_overall_away",
+              "strength_overall_home",
+              "team_division",
+              "unavailable",
+              "win"
+            ]
+          },
+          "total_players": {
+            "type": "int",
+            "value": 11498940
+          },
+          "element_stats": {
+            "type": "list",
+            "length": 26,
+            "item_keys": [
+              "label",
+              "name"
+            ]
+          },
+          "element_types": {
+            "type": "list",
+            "length": 4,
+            "item_keys": [
+              "element_count",
+              "id",
+              "plural_name",
+              "plural_name_short",
+              "singular_name",
+              "singular_name_short",
+              "squad_max_play",
+              "squad_max_select",
+              "squad_min_play",
+              "squad_min_select",
+              "squad_select",
+              "sub_positions_locked",
+              "ui_shirt_specific"
+            ]
+          },
+          "elements": {
+            "type": "list",
+            "length": 691,
+            "item_keys": [
+              "assists",
+              "birth_date",
+              "bonus",
+              "bps",
+              "can_select",
+              "can_transact",
+              "chance_of_playing_next_round",
+              "chance_of_playing_this_round",
+              "clean_sheets",
+              "clean_sheets_per_90",
+              "clearances_blocks_interceptions",
+              "code",
+              "corners_and_indirect_freekicks_order",
+              "corners_and_indirect_freekicks_text",
+              "cost_change_event",
+              "cost_change_event_fall",
+              "cost_change_start",
+              "cost_change_start_fall",
+              "creativity",
+              "creativity_rank",
+              "creativity_rank_type",
+              "defensive_contribution",
+              "defensive_contribution_per_90",
+              "direct_freekicks_order",
+              "direct_freekicks_text",
+              "dreamteam_count",
+              "element_type",
+              "ep_next",
+              "ep_this",
+              "event_points",
+              "expected_assists",
+              "expected_assists_per_90",
+              "expected_goal_involvements",
+              "expected_goal_involvements_per_90",
+              "expected_goals",
+              "expected_goals_conceded",
+              "expected_goals_conceded_per_90",
+              "expected_goals_per_90",
+              "first_name",
+              "form",
+              "form_rank",
+              "form_rank_type",
+              "goals_conceded",
+              "goals_conceded_per_90",
+              "goals_scored",
+              "has_temporary_code",
+              "ict_index",
+              "ict_index_rank",
+              "ict_index_rank_type",
+              "id",
+              "in_dreamteam",
+              "influence",
+              "influence_rank",
+              "influence_rank_type",
+              "known_name",
+              "minutes",
+              "news",
+              "news_added",
+              "now_cost",
+              "now_cost_rank",
+              "now_cost_rank_type",
+              "opta_code",
+              "own_goals",
+              "penalties_missed",
+              "penalties_order",
+              "penalties_saved",
+              "penalties_text",
+              "photo",
+              "points_per_game",
+              "points_per_game_rank",
+              "points_per_game_rank_type",
+              "price_change_calibrating",
+              "price_change_hourly_rate",
+              "price_change_locked_until",
+              "price_change_percent",
+              "price_change_projections",
+              "recoveries",
+              "red_cards",
+              "region",
+              "removed",
+              "saves",
+              "saves_per_90",
+              "scout_news_link",
+              "scout_risks",
+              "second_name",
+              "selected_by_percent",
+              "selected_rank",
+              "selected_rank_type",
+              "special",
+              "squad_number",
+              "starts",
+              "starts_per_90",
+              "status",
+              "tackles",
+              "team",
+              "team_code",
+              "team_join_date",
+              "threat",
+              "threat_rank",
+              "threat_rank_type",
+              "total_points",
+              "transfers_in",
+              "transfers_in_event",
+              "transfers_out",
+              "transfers_out_event",
+              "value_form",
+              "value_season",
+              "web_name",
+              "yellow_cards"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "leagues-classic/314/standings/",
+      "url": "https://fantasy.premierleague.com/api/leagues-classic/314/standings/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 181,
+      "bytes": 11591,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "last_updated_data",
+          "league",
+          "new_entries",
+          "standings"
+        ],
+        "fields": {
+          "league": {
+            "type": "object",
+            "keys": [
+              "admin_entry",
+              "closed",
+              "code_privacy",
+              "created",
+              "cup_league",
+              "has_cup",
+              "id",
+              "league_type",
+              "max_entries",
+              "name",
+              "rank",
+              "scoring",
+              "start_event"
+            ]
+          },
+          "standings": {
+            "type": "object",
+            "keys": [
+              "has_next",
+              "page",
+              "results"
+            ]
+          },
+          "last_updated_data": {
+            "type": "str",
+            "value": "2026-12-29T10:38:12Z"
+          },
+          "new_entries": {
+            "type": "object",
+            "keys": [
+              "has_next",
+              "page",
+              "results"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "",
+      "url": "https://fantasy.premierleague.com/api/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 188,
+      "bytes": 179,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": null,
+      "parse_error": null,
+      "text_preview": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "path": "bootstrap-dynamic/",
+      "url": "https://fantasy.premierleague.com/api/bootstrap-dynamic/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 191,
+      "bytes": 179,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": null,
+      "parse_error": null,
+      "text_preview": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "path": "fixtures/",
+      "url": "https://fantasy.premierleague.com/api/fixtures/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 15,
+      "bytes": 506768,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 380,
+        "item_type": "dict",
+        "item_keys": [
+          "code",
+          "event",
+          "finished",
+          "finished_provisional",
+          "id",
+          "kickoff_time",
+          "minutes",
+          "provisional_start_time",
+          "pulse_id",
+          "started",
+          "stats",
+          "team_a",
+          "team_a_difficulty",
+          "team_a_score",
+          "team_h",
+          "team_h_difficulty",
+          "team_h_score"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "fixtures/?event=17",
+      "url": "https://fantasy.premierleague.com/api/fixtures/?event=17",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 15,
+      "bytes": 25608,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 10,
+        "item_type": "dict",
+        "item_keys": [
+          "code",
+          "event",
+          "finished",
+          "finished_provisional",
+          "id",
+          "kickoff_time",
+          "minutes",
+          "provisional_start_time",
+          "pulse_id",
+          "started",
+          "stats",
+          "team_a",
+          "team_a_difficulty",
+          "team_a_score",
+          "team_h",
+          "team_h_difficulty",
+          "team_h_score"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "fixtures/?future=1",
+      "url": "https://fantasy.premierleague.com/api/fixtures/?future=1",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 16,
+      "bytes": 65332,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 210,
+        "item_type": "dict",
+        "item_keys": [
+          "code",
+          "event",
+          "finished",
+          "finished_provisional",
+          "id",
+          "kickoff_time",
+          "minutes",
+          "provisional_start_time",
+          "pulse_id",
+          "started",
+          "stats",
+          "team_a",
+          "team_a_difficulty",
+          "team_a_score",
+          "team_h",
+          "team_h_difficulty",
+          "team_h_score"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "element-summary/411/",
+      "url": "https://fantasy.premierleague.com/api/element-summary/411/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 23,
+      "bytes": 20880,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "fixtures",
+          "history",
+          "history_past"
+        ],
+        "fields": {
+          "fixtures": {
+            "type": "list",
+            "length": 21,
+            "item_keys": [
+              "code",
+              "difficulty",
+              "event",
+              "event_name",
+              "finished",
+              "id",
+              "is_home",
+              "kickoff_time",
+              "minutes",
+              "provisional_start_time",
+              "team_a",
+              "team_a_score",
+              "team_h",
+              "team_h_score"
+            ]
+          },
+          "history": {
+            "type": "list",
+            "length": 17,
+            "item_keys": [
+              "assists",
+              "bonus",
+              "bps",
+              "clean_sheets",
+              "clearances_blocks_interceptions",
+              "creativity",
+              "defensive_contribution",
+              "element",
+              "expected_assists",
+              "expected_goal_involvements",
+              "expected_goals",
+              "expected_goals_conceded",
+              "fixture",
+              "goals_conceded",
+              "goals_scored",
+              "ict_index",
+              "influence",
+              "kickoff_time",
+              "minutes",
+              "modified",
+              "opponent_team",
+              "own_goals",
+              "penalties_missed",
+              "penalties_saved",
+              "recoveries",
+              "red_cards",
+              "round",
+              "saves",
+              "selected",
+              "starts",
+              "tackles",
+              "team_a_score",
+              "team_h_score",
+              "threat",
+              "total_points",
+              "transfers_balance",
+              "transfers_in",
+              "transfers_out",
+              "value",
+              "was_home",
+              "yellow_cards"
+            ]
+          },
+          "history_past": {
+            "type": "list",
+            "length": 4,
+            "item_keys": [
+              "assists",
+              "bonus",
+              "bps",
+              "clean_sheets",
+              "clearances_blocks_interceptions",
+              "creativity",
+              "defensive_contribution",
+              "element_code",
+              "end_cost",
+              "expected_assists",
+              "expected_goal_involvements",
+              "expected_goals",
+              "expected_goals_conceded",
+              "goals_conceded",
+              "goals_scored",
+              "ict_index",
+              "influence",
+              "minutes",
+              "own_goals",
+              "penalties_missed",
+              "penalties_saved",
+              "recoveries",
+              "red_cards",
+              "saves",
+              "season_name",
+              "start_cost",
+              "starts",
+              "tackles",
+              "threat",
+              "total_points",
+              "yellow_cards"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "element-summary/999999/",
+      "url": "https://fantasy.premierleague.com/api/element-summary/999999/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 193,
+      "bytes": 48,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "No Element matches the given query."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/17/live/",
+      "url": "https://fantasy.premierleague.com/api/event/17/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 15,
+      "bytes": 523608,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 691,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event-status/",
+      "url": "https://fantasy.premierleague.com/api/event-status/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 13,
+      "bytes": 162,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "leagues",
+          "status"
+        ],
+        "fields": {
+          "status": {
+            "type": "list",
+            "length": 2,
+            "item_keys": [
+              "bonus_added",
+              "date",
+              "event",
+              "points"
+            ]
+          },
+          "leagues": {
+            "type": "str",
+            "value": "Updated"
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "dream-team/17/",
+      "url": "https://fantasy.premierleague.com/api/dream-team/17/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 16,
+      "bytes": 499,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "team",
+          "top_player"
+        ],
+        "fields": {
+          "top_player": {
+            "type": "object",
+            "keys": [
+              "id",
+              "points"
+            ]
+          },
+          "team": {
+            "type": "list",
+            "length": 11,
+            "item_keys": [
+              "element",
+              "points",
+              "position"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "dream-team/",
+      "url": "https://fantasy.premierleague.com/api/dream-team/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 234,
+      "bytes": 503,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "team",
+          "top_player"
+        ],
+        "fields": {
+          "top_player": {
+            "type": "object",
+            "keys": [
+              "id",
+              "points"
+            ]
+          },
+          "team": {
+            "type": "list",
+            "length": 11,
+            "item_keys": [
+              "element",
+              "points",
+              "position"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "entry/263770/",
+      "url": "https://fantasy.premierleague.com/api/entry/263770/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 14,
+      "bytes": 11362,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "club_badge_src",
+          "current_event",
+          "entered_events",
+          "favourite_team",
+          "id",
+          "joined_time",
+          "kit",
+          "last_deadline_bank",
+          "last_deadline_total_transfers",
+          "last_deadline_value",
+          "leagues",
+          "name",
+          "name_change_blocked",
+          "player_first_name",
+          "player_last_name",
+          "player_region_id",
+          "player_region_iso_code_long",
+          "player_region_iso_code_short",
+          "player_region_name",
+          "started_event",
+          "summary_event_points",
+          "summary_event_rank",
+          "summary_overall_points",
+          "summary_overall_rank",
+          "years_active"
+        ],
+        "fields": {
+          "id": {
+            "type": "int",
+            "value": 263770
+          },
+          "joined_time": {
+            "type": "str",
+            "value": "2026-07-23T14:45:56.940545Z"
+          },
+          "started_event": {
+            "type": "int",
+            "value": 1
+          },
+          "favourite_team": {
+            "type": "int",
+            "value": 1
+          },
+          "player_first_name": {
+            "type": "str",
+            "value": "Harry"
+          },
+          "player_last_name": {
+            "type": "str",
+            "value": "Harman"
+          },
+          "player_region_id": {
+            "type": "int",
+            "value": 241
+          },
+          "player_region_name": {
+            "type": "str",
+            "value": "England"
+          },
+          "player_region_iso_code_short": {
+            "type": "str",
+            "value": "EN"
+          },
+          "player_region_iso_code_long": {
+            "type": "str",
+            "value": "ENG"
+          },
+          "years_active": {
+            "type": "int",
+            "value": 15
+          },
+          "current_event": {
+            "type": "int",
+            "value": 17
+          },
+          "leagues": {
+            "type": "object",
+            "keys": [
+              "classic",
+              "cup",
+              "cup_matches",
+              "event",
+              "h2h"
+            ]
+          },
+          "name": {
+            "type": "str",
+            "value": "Johan Mandembi"
+          },
+          "name_change_blocked": {
+            "type": "bool",
+            "value": false
+          },
+          "entered_events": {
+            "type": "list",
+            "length": 17,
+            "item_keys": null
+          },
+          "kit": {
+            "type": "NoneType",
+            "value": null
+          },
+          "last_deadline_bank": {
+            "type": "int",
+            "value": 5
+          },
+          "last_deadline_value": {
+            "type": "int",
+            "value": 1059
+          },
+          "last_deadline_total_transfers": {
+            "type": "int",
+            "value": 12
+          },
+          "club_badge_src": {
+            "type": "NoneType",
+            "value": null
+          },
+          "summary_overall_points": {
+            "type": "int",
+            "value": 1249
+          },
+          "summary_event_points": {
+            "type": "int",
+            "value": 71
+          },
+          "summary_event_rank": {
+            "type": "int",
+            "value": 2576078
+          },
+          "summary_overall_rank": {
+            "type": "int",
+            "value": 1
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "entry/263770/history/",
+      "url": "https://fantasy.premierleague.com/api/entry/263770/history/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 13,
+      "bytes": 5844,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "chips",
+          "current",
+          "past"
+        ],
+        "fields": {
+          "current": {
+            "type": "list",
+            "length": 17,
+            "item_keys": [
+              "bank",
+              "event",
+              "event_transfers",
+              "event_transfers_cost",
+              "overall_rank",
+              "overall_rank_percentage",
+              "percentile_rank",
+              "points",
+              "points_on_bench",
+              "rank",
+              "rank_sort",
+              "total_points",
+              "value"
+            ]
+          },
+          "past": {
+            "type": "list",
+            "length": 19,
+            "item_keys": [
+              "rank",
+              "rank_percentage",
+              "season_name",
+              "total_points"
+            ]
+          },
+          "chips": {
+            "type": "list",
+            "length": 3,
+            "item_keys": [
+              "event",
+              "name",
+              "time"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "entry/263770/event/17/picks/",
+      "url": "https://fantasy.premierleague.com/api/entry/263770/event/17/picks/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 18,
+      "bytes": 1865,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "active_chip",
+          "automatic_subs",
+          "entry_history",
+          "picks"
+        ],
+        "fields": {
+          "active_chip": {
+            "type": "NoneType",
+            "value": null
+          },
+          "automatic_subs": {
+            "type": "list",
+            "length": 0,
+            "item_keys": null
+          },
+          "entry_history": {
+            "type": "object",
+            "keys": [
+              "bank",
+              "event",
+              "event_transfers",
+              "event_transfers_cost",
+              "overall_rank",
+              "overall_rank_percentage",
+              "percentile_rank",
+              "points",
+              "points_on_bench",
+              "rank",
+              "rank_sort",
+              "total_points",
+              "value"
+            ]
+          },
+          "picks": {
+            "type": "list",
+            "length": 15,
+            "item_keys": [
+              "element",
+              "element_type",
+              "is_captain",
+              "is_vice_captain",
+              "multiplier",
+              "position"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "entry/263770/transfers/",
+      "url": "https://fantasy.premierleague.com/api/entry/263770/transfers/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 10,
+      "bytes": 3828,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 27,
+        "item_type": "dict",
+        "item_keys": [
+          "element_in",
+          "element_in_cost",
+          "element_out",
+          "element_out_cost",
+          "entry",
+          "event",
+          "time"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "entry/263770/transfers-latest/",
+      "url": "https://fantasy.premierleague.com/api/entry/263770/transfers-latest/",
+      "status": 403,
+      "ok": false,
+      "elapsed_ms": 532,
+      "bytes": 58,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "Authentication credentials were not provided."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "entry/0/",
+      "url": "https://fantasy.premierleague.com/api/entry/0/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 206,
+      "bytes": 46,
+      "content_type": "application/json",
+      "cache_control": null,
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "No Entry matches the given query."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "leagues-classic/314/standings/?page_standings=2",
+      "url": "https://fantasy.premierleague.com/api/leagues-classic/314/standings/?page_standings=2",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 210,
+      "bytes": 11819,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "last_updated_data",
+          "league",
+          "new_entries",
+          "standings"
+        ],
+        "fields": {
+          "league": {
+            "type": "object",
+            "keys": [
+              "admin_entry",
+              "closed",
+              "code_privacy",
+              "created",
+              "cup_league",
+              "has_cup",
+              "id",
+              "league_type",
+              "max_entries",
+              "name",
+              "rank",
+              "scoring",
+              "start_event"
+            ]
+          },
+          "standings": {
+            "type": "object",
+            "keys": [
+              "has_next",
+              "page",
+              "results"
+            ]
+          },
+          "last_updated_data": {
+            "type": "str",
+            "value": "2026-12-29T10:38:12Z"
+          },
+          "new_entries": {
+            "type": "object",
+            "keys": [
+              "has_next",
+              "page",
+              "results"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "leagues-h2h/314/standings/",
+      "url": "https://fantasy.premierleague.com/api/leagues-h2h/314/standings/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 195,
+      "bytes": 23,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "Not found."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "leagues-h2h-matches/league/314/",
+      "url": "https://fantasy.premierleague.com/api/leagues-h2h-matches/league/314/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 224,
+      "bytes": 23,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "Not found."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "league/314/cup-status/",
+      "url": "https://fantasy.premierleague.com/api/league/314/cup-status/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 24,
+      "bytes": 217,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "draw_type",
+          "has_byes",
+          "is_large",
+          "league",
+          "name",
+          "pulse_article_id",
+          "qualification_event",
+          "qualification_numbers",
+          "qualifying_league",
+          "qualifying_method"
+        ],
+        "fields": {
+          "qualifying_league": {
+            "type": "int",
+            "value": 314
+          },
+          "qualifying_method": {
+            "type": "str",
+            "value": "e"
+          },
+          "draw_type": {
+            "type": "str",
+            "value": "r"
+          },
+          "league": {
+            "type": "int",
+            "value": 2521286
+          },
+          "qualification_event": {
+            "type": "int",
+            "value": 14
+          },
+          "qualification_numbers": {
+            "type": "int",
+            "value": 16777216
+          },
+          "name": {
+            "type": "str",
+            "value": "Overall Cup"
+          },
+          "has_byes": {
+            "type": "bool",
+            "value": true
+          },
+          "is_large": {
+            "type": "bool",
+            "value": true
+          },
+          "pulse_article_id": {
+            "type": "NoneType",
+            "value": null
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "team/set-piece-notes/",
+      "url": "https://fantasy.premierleague.com/api/team/set-piece-notes/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 15,
+      "bytes": 2320,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "last_updated",
+          "teams"
+        ],
+        "fields": {
+          "last_updated": {
+            "type": "str",
+            "value": "2026-12-19T15:31:11Z"
+          },
+          "teams": {
+            "type": "list",
+            "length": 20,
+            "item_keys": [
+              "id",
+              "notes"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "set-piece-notes/",
+      "url": "https://fantasy.premierleague.com/api/set-piece-notes/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 192,
+      "bytes": 179,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": null,
+      "parse_error": null,
+      "text_preview": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "path": "regions/",
+      "url": "https://fantasy.premierleague.com/api/regions/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 16,
+      "bytes": 21674,
+      "content_type": "application/json",
+      "cache_control": "max-age=300, stale-while-revalidate=30, stale-if-error=30",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 255,
+        "item_type": "dict",
+        "item_keys": [
+          "code",
+          "id",
+          "iso_code_long",
+          "iso_code_short",
+          "name"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "stats/most-valuable-teams/",
+      "url": "https://fantasy.premierleague.com/api/stats/most-valuable-teams/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 17,
+      "bytes": 1154,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 10,
+        "item_type": "dict",
+        "item_keys": [
+          "entry",
+          "name",
+          "player_name",
+          "total_transfers",
+          "value_with_bank"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "stats/best-classic-private-leagues/",
+      "url": "https://fantasy.premierleague.com/api/stats/best-classic-private-leagues/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 33,
+      "bytes": 919,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 10,
+        "item_type": "dict",
+        "item_keys": [
+          "average_score",
+          "entries",
+          "league",
+          "name"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "me/",
+      "url": "https://fantasy.premierleague.com/api/me/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 349,
+      "bytes": 28,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "player",
+          "watched"
+        ],
+        "fields": {
+          "player": {
+            "type": "NoneType",
+            "value": null
+          },
+          "watched": {
+            "type": "list",
+            "length": 0,
+            "item_keys": null
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "my-team/263770/",
+      "url": "https://fantasy.premierleague.com/api/my-team/263770/",
+      "status": 403,
+      "ok": false,
+      "elapsed_ms": 331,
+      "bytes": 58,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "Authentication credentials were not provided."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "my-team/1/",
+      "url": "https://fantasy.premierleague.com/api/my-team/1/",
+      "status": 403,
+      "ok": false,
+      "elapsed_ms": 329,
+      "bytes": 58,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "Authentication credentials were not provided."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "transfers/",
+      "url": "https://fantasy.premierleague.com/api/transfers/",
+      "status": 403,
+      "ok": false,
+      "elapsed_ms": 205,
+      "bytes": 58,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "detail"
+        ],
+        "fields": {
+          "detail": {
+            "type": "str",
+            "value": "Authentication credentials were not provided."
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "watchlist/",
+      "url": "https://fantasy.premierleague.com/api/watchlist/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 554,
+      "bytes": 179,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": null,
+      "parse_error": null,
+      "text_preview": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "path": "event/17/",
+      "url": "https://fantasy.premierleague.com/api/event/17/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 186,
+      "bytes": 179,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": null,
+      "parse_error": null,
+      "text_preview": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "path": "game-settings/",
+      "url": "https://fantasy.premierleague.com/api/game-settings/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 191,
+      "bytes": 179,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": null,
+      "parse_error": null,
+      "text_preview": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    },
+    {
+      "path": "elements/",
+      "url": "https://fantasy.premierleague.com/api/elements/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 472,
+      "bytes": 1812658,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "list",
+        "length": 691,
+        "item_type": "dict",
+        "item_keys": [
+          "assists",
+          "birth_date",
+          "bonus",
+          "bps",
+          "can_select",
+          "can_transact",
+          "chance_of_playing_next_round",
+          "chance_of_playing_this_round",
+          "clean_sheets",
+          "clean_sheets_per_90",
+          "clearances_blocks_interceptions",
+          "code",
+          "corners_and_indirect_freekicks_order",
+          "corners_and_indirect_freekicks_text",
+          "cost_change_event",
+          "cost_change_event_fall",
+          "cost_change_start",
+          "cost_change_start_fall",
+          "creativity",
+          "creativity_rank",
+          "creativity_rank_type",
+          "defensive_contribution",
+          "defensive_contribution_per_90",
+          "direct_freekicks_order",
+          "direct_freekicks_text",
+          "dreamteam_count",
+          "element_type",
+          "ep_next",
+          "ep_this",
+          "event_points",
+          "expected_assists",
+          "expected_assists_per_90",
+          "expected_goal_involvements",
+          "expected_goal_involvements_per_90",
+          "expected_goals",
+          "expected_goals_conceded",
+          "expected_goals_conceded_per_90",
+          "expected_goals_per_90",
+          "first_name",
+          "form",
+          "form_rank",
+          "form_rank_type",
+          "goals_conceded",
+          "goals_conceded_per_90",
+          "goals_scored",
+          "has_temporary_code",
+          "ict_index",
+          "ict_index_rank",
+          "ict_index_rank_type",
+          "id",
+          "in_dreamteam",
+          "influence",
+          "influence_rank",
+          "influence_rank_type",
+          "known_name",
+          "minutes",
+          "news",
+          "news_added",
+          "now_cost",
+          "now_cost_rank",
+          "now_cost_rank_type",
+          "opta_code",
+          "own_goals",
+          "penalties_missed",
+          "penalties_order",
+          "penalties_saved",
+          "penalties_text",
+          "photo",
+          "points_per_game",
+          "points_per_game_rank",
+          "points_per_game_rank_type",
+          "price_change_calibrating",
+          "price_change_hourly_rate",
+          "price_change_locked_until",
+          "price_change_percent",
+          "price_change_projections",
+          "recoveries",
+          "red_cards",
+          "region",
+          "removed",
+          "saves",
+          "saves_per_90",
+          "scout_news_link",
+          "scout_risks",
+          "second_name",
+          "selected_by_percent",
+          "selected_rank",
+          "selected_rank_type",
+          "special",
+          "squad_number",
+          "starts",
+          "starts_per_90",
+          "status",
+          "tackles",
+          "team",
+          "team_code",
+          "team_join_date",
+          "threat",
+          "threat_rank",
+          "threat_rank_type",
+          "total_points",
+          "transfers_in",
+          "transfers_in_event",
+          "transfers_out",
+          "transfers_out_event",
+          "value_form",
+          "value_season",
+          "web_name",
+          "yellow_cards"
+        ]
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "teams/",
+      "url": "https://fantasy.premierleague.com/api/teams/",
+      "status": 404,
+      "ok": false,
+      "elapsed_ms": 194,
+      "bytes": 179,
+      "content_type": "text/html; charset=utf-8",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate, private",
+      "cors": null,
+      "shape": null,
+      "parse_error": null,
+      "text_preview": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+    }
+  ],
+  "event_live": [
+    {
+      "path": "event/1/live/",
+      "url": "https://fantasy.premierleague.com/api/event/1/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 16,
+      "bytes": 465350,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 610,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/2/live/",
+      "url": "https://fantasy.premierleague.com/api/event/2/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 24,
+      "bytes": 474862,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 626,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/3/live/",
+      "url": "https://fantasy.premierleague.com/api/event/3/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 18,
+      "bytes": 495747,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 654,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/4/live/",
+      "url": "https://fantasy.premierleague.com/api/event/4/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 17,
+      "bytes": 501852,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 659,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/5/live/",
+      "url": "https://fantasy.premierleague.com/api/event/5/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 26,
+      "bytes": 506280,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 667,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/6/live/",
+      "url": "https://fantasy.premierleague.com/api/event/6/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 32,
+      "bytes": 506593,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 667,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/7/live/",
+      "url": "https://fantasy.premierleague.com/api/event/7/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 20,
+      "bytes": 506212,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 668,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/8/live/",
+      "url": "https://fantasy.premierleague.com/api/event/8/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 18,
+      "bytes": 507611,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 669,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/9/live/",
+      "url": "https://fantasy.premierleague.com/api/event/9/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 21,
+      "bytes": 507576,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 670,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/10/live/",
+      "url": "https://fantasy.premierleague.com/api/event/10/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 20,
+      "bytes": 509834,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 672,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/11/live/",
+      "url": "https://fantasy.premierleague.com/api/event/11/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 20,
+      "bytes": 513677,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 674,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/12/live/",
+      "url": "https://fantasy.premierleague.com/api/event/12/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 29,
+      "bytes": 514558,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 675,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/13/live/",
+      "url": "https://fantasy.premierleague.com/api/event/13/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 21,
+      "bytes": 512365,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 677,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/14/live/",
+      "url": "https://fantasy.premierleague.com/api/event/14/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 23,
+      "bytes": 514349,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 679,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/15/live/",
+      "url": "https://fantasy.premierleague.com/api/event/15/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 15,
+      "bytes": 520206,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 683,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/16/live/",
+      "url": "https://fantasy.premierleague.com/api/event/16/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 20,
+      "bytes": 521776,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 686,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    },
+    {
+      "path": "event/17/live/",
+      "url": "https://fantasy.premierleague.com/api/event/17/live/",
+      "status": 200,
+      "ok": true,
+      "elapsed_ms": 17,
+      "bytes": 523608,
+      "content_type": "application/json",
+      "cache_control": "max-age=0, no-cache, no-store, must-revalidate",
+      "cors": null,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "elements"
+        ],
+        "fields": {
+          "elements": {
+            "type": "list",
+            "length": 691,
+            "item_keys": [
+              "explain",
+              "id",
+              "modified",
+              "stats"
+            ]
+          }
+        }
+      },
+      "parse_error": null,
+      "text_preview": null
+    }
+  ]
+}

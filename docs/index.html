@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premier League Standings · FPL Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/style.css" />
+  
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">PL</span>
+        <div>
+          <p class="brand-kicker">2026/27 season</p>
+          <h1>FPL Manager</h1>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="index.html" class="active">Standings</a>
+        <a href="gameweek.html" class="">Last week</a>
+        <a href="trends.html" class="">Season trends</a>
+        <a href="matches.html" class="">Match predictions</a>
+        <a href="players.html" class="">Player predictions</a>
+      </nav>
+    </header>
+
+    <section class="status-bar">
+      <span>Last finished: GW 17</span>
+      <span>Next deadline: GW 18 · 29 Dec 2026, 18:00 UTC</span>
+      <span>Data loaded: 29 Dec 2026, 12:47 UTC</span>
+    </section>
+
+    <main>
+      
+<section class="hero">
+  <p class="eyebrow">Page 1</p>
+  <h2>Premier League standings</h2>
+  <p>Calculated from every finished Premier League fixture this season, including goal difference and recent form.</p>
+</section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Club</th>
+        <th>P</th>
+        <th>W</th>
+        <th>D</th>
+        <th>L</th>
+        <th>GF</th>
+        <th>GA</th>
+        <th>GD</th>
+        <th>Pts</th>
+        <th>Form</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr class="top-four">
+        <td>1</td>
+        <td class="club">
+          <strong>Arsenal</strong>
+          <span>ARS</span>
+        </td>
+        <td>17</td>
+        <td>11</td>
+        <td>5</td>
+        <td>1</td>
+        <td>29</td>
+        <td>15</td>
+        <td>14</td>
+        <td class="pts">38</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="top-four">
+        <td>2</td>
+        <td class="club">
+          <strong>Man City</strong>
+          <span>MCI</span>
+        </td>
+        <td>17</td>
+        <td>10</td>
+        <td>4</td>
+        <td>3</td>
+        <td>34</td>
+        <td>22</td>
+        <td>12</td>
+        <td class="pts">34</td>
+        <td class="form">
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="top-four">
+        <td>3</td>
+        <td class="club">
+          <strong>Brighton</strong>
+          <span>BHA</span>
+        </td>
+        <td>17</td>
+        <td>10</td>
+        <td>3</td>
+        <td>4</td>
+        <td>36</td>
+        <td>11</td>
+        <td>25</td>
+        <td class="pts">33</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="top-four">
+        <td>4</td>
+        <td class="club">
+          <strong>Liverpool</strong>
+          <span>LIV</span>
+        </td>
+        <td>17</td>
+        <td>8</td>
+        <td>6</td>
+        <td>3</td>
+        <td>24</td>
+        <td>17</td>
+        <td>7</td>
+        <td class="pts">30</td>
+        <td class="form">
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>5</td>
+        <td class="club">
+          <strong>Aston Villa</strong>
+          <span>AVL</span>
+        </td>
+        <td>17</td>
+        <td>7</td>
+        <td>7</td>
+        <td>3</td>
+        <td>31</td>
+        <td>23</td>
+        <td>8</td>
+        <td class="pts">28</td>
+        <td class="form">
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>6</td>
+        <td class="club">
+          <strong>Leeds</strong>
+          <span>LEE</span>
+        </td>
+        <td>17</td>
+        <td>7</td>
+        <td>6</td>
+        <td>4</td>
+        <td>22</td>
+        <td>14</td>
+        <td>8</td>
+        <td class="pts">27</td>
+        <td class="form">
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>7</td>
+        <td class="club">
+          <strong>Brentford</strong>
+          <span>BRE</span>
+        </td>
+        <td>17</td>
+        <td>6</td>
+        <td>8</td>
+        <td>3</td>
+        <td>29</td>
+        <td>17</td>
+        <td>12</td>
+        <td class="pts">26</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>8</td>
+        <td class="club">
+          <strong>Chelsea</strong>
+          <span>CHE</span>
+        </td>
+        <td>17</td>
+        <td>8</td>
+        <td>2</td>
+        <td>7</td>
+        <td>33</td>
+        <td>30</td>
+        <td>3</td>
+        <td class="pts">26</td>
+        <td class="form">
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-W">W</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>9</td>
+        <td class="club">
+          <strong>Hull City</strong>
+          <span>HUL</span>
+        </td>
+        <td>17</td>
+        <td>6</td>
+        <td>7</td>
+        <td>4</td>
+        <td>23</td>
+        <td>17</td>
+        <td>6</td>
+        <td class="pts">25</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>10</td>
+        <td class="club">
+          <strong>Newcastle</strong>
+          <span>NEW</span>
+        </td>
+        <td>17</td>
+        <td>7</td>
+        <td>4</td>
+        <td>6</td>
+        <td>26</td>
+        <td>23</td>
+        <td>3</td>
+        <td class="pts">25</td>
+        <td class="form">
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>11</td>
+        <td class="club">
+          <strong>Spurs</strong>
+          <span>TOT</span>
+        </td>
+        <td>17</td>
+        <td>6</td>
+        <td>5</td>
+        <td>6</td>
+        <td>18</td>
+        <td>17</td>
+        <td>1</td>
+        <td class="pts">23</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-W">W</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>12</td>
+        <td class="club">
+          <strong>Bournemouth</strong>
+          <span>BOU</span>
+        </td>
+        <td>17</td>
+        <td>6</td>
+        <td>5</td>
+        <td>6</td>
+        <td>22</td>
+        <td>23</td>
+        <td>-1</td>
+        <td class="pts">23</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-L">L</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>13</td>
+        <td class="club">
+          <strong>Nott&#39;m Forest</strong>
+          <span>NFO</span>
+        </td>
+        <td>17</td>
+        <td>4</td>
+        <td>6</td>
+        <td>7</td>
+        <td>17</td>
+        <td>23</td>
+        <td>-6</td>
+        <td class="pts">18</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>14</td>
+        <td class="club">
+          <strong>Everton</strong>
+          <span>EVE</span>
+        </td>
+        <td>17</td>
+        <td>4</td>
+        <td>6</td>
+        <td>7</td>
+        <td>18</td>
+        <td>25</td>
+        <td>-7</td>
+        <td class="pts">18</td>
+        <td class="form">
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>15</td>
+        <td class="club">
+          <strong>Sunderland</strong>
+          <span>SUN</span>
+        </td>
+        <td>17</td>
+        <td>4</td>
+        <td>5</td>
+        <td>8</td>
+        <td>16</td>
+        <td>25</td>
+        <td>-9</td>
+        <td class="pts">17</td>
+        <td class="form">
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>16</td>
+        <td class="club">
+          <strong>Coventry City</strong>
+          <span>COV</span>
+        </td>
+        <td>17</td>
+        <td>5</td>
+        <td>1</td>
+        <td>11</td>
+        <td>18</td>
+        <td>37</td>
+        <td>-19</td>
+        <td class="pts">16</td>
+        <td class="form">
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-L">L</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="">
+        <td>17</td>
+        <td class="club">
+          <strong>Man Utd</strong>
+          <span>MUN</span>
+        </td>
+        <td>17</td>
+        <td>3</td>
+        <td>5</td>
+        <td>9</td>
+        <td>23</td>
+        <td>35</td>
+        <td>-12</td>
+        <td class="pts">14</td>
+        <td class="form">
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-W">W</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="relegation">
+        <td>18</td>
+        <td class="club">
+          <strong>Fulham</strong>
+          <span>FUL</span>
+        </td>
+        <td>17</td>
+        <td>2</td>
+        <td>7</td>
+        <td>8</td>
+        <td>15</td>
+        <td>27</td>
+        <td>-12</td>
+        <td class="pts">13</td>
+        <td class="form">
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="relegation">
+        <td>19</td>
+        <td class="club">
+          <strong>Crystal Palace</strong>
+          <span>CRY</span>
+        </td>
+        <td>17</td>
+        <td>3</td>
+        <td>4</td>
+        <td>10</td>
+        <td>23</td>
+        <td>39</td>
+        <td>-16</td>
+        <td class="pts">13</td>
+        <td class="form">
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-W">W</span>
+          
+          <span class="pill pill-D">D</span>
+          
+          <span class="pill pill-D">D</span>
+          
+        </td>
+      </tr>
+      
+      <tr class="relegation">
+        <td>20</td>
+        <td class="club">
+          <strong>Ipswich Town</strong>
+          <span>IPS</span>
+        </td>
+        <td>17</td>
+        <td>3</td>
+        <td>4</td>
+        <td>10</td>
+        <td>18</td>
+        <td>35</td>
+        <td>-17</td>
+        <td class="pts">13</td>
+        <td class="form">
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-L">L</span>
+          
+          <span class="pill pill-D">D</span>
+          
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+      Predictions are model estimates from public FPL data. They are not official Premier League or FPL advice.
+    </footer>
+  </div>
+  
+</body>
+</html>
