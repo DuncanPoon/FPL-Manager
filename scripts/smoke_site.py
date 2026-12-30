@@ -1,7 +1,8 @@
 """Smoke-test standings, summaries, and prediction models from cached data."""
 
 from app.analytics import league_standings, previous_gameweek_summary, season_context, season_trends
-from app.models import predict_matches, predict_players, train_player_model
+from app.models import predict_players, train_player_model
+from app.season_predictions import evaluate_current_season
 from app.store import load_from_disk, snapshot
 
 
@@ -22,10 +23,11 @@ def main() -> None:
     trends = season_trends(data["bootstrap"], data["histories"], last_gw)
     print("Trend players:", [player["name"] for player in trends["players"]])
 
-    matches = predict_matches(data["bootstrap"], data["fixtures"], next_gw)
-    print("Match predictions:", len(matches))
-    for match in matches[:3]:
-        print(f"  {match['home_short']} {match['predicted_home']}-{match['predicted_away']} {match['away_short']}")
+    report = evaluate_current_season(data["bootstrap"], data["fixtures"])
+    print("Season result accuracy:", report["season_metrics"]["result_accuracy"])
+    print("Home goal success:", report["season_metrics"]["home_goal_success"])
+    print("Away goal success:", report["season_metrics"]["away_goal_success"])
+    print("Gameweeks:", [week["gameweek"] for week in report["gameweeks"]])
 
     trained = train_player_model(data["bootstrap"], data["histories"], data["fixtures"])
     print("Player model:", trained["metrics"])

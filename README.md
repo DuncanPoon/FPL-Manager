@@ -20,5 +20,5 @@ The site reads cached FPL snapshots and refreshes public endpoints in the backgr
 1. `/` Premier League standings
 2. `/gameweek` Top fantasy players from the previous match week
 3. `/trends` Season trend for the top overall players
-4. `/matches` Predicted scores for the next gameweek
+4. `/matches` 2026/27 prediction results by gameweek: match result accuracy, home-goal success, and away-goal success
 5. `/players` Predicted high-scoring fantasy players

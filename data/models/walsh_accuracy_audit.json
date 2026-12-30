@@ -1,0 +1,218 @@
+{
+  "walsh_rows": 1417,
+  "walsh_seasons": {
+    "18_19": 332,
+    "19_20": 350,
+    "20_21": 348,
+    "21_22": 350,
+    "22_23": 37
+  },
+  "walsh_home_win_rate": 0.4354269583627382,
+  "walsh_always_not_home": 0.5645730416372619,
+  "predictors": [
+    "Transfers - Home",
+    "Transfers - Away",
+    "Shots - Home",
+    "SoT% - Home",
+    "G/SoT - Home",
+    "Avg. Distance of Shots - Home",
+    "FK Shots - Home",
+    "PK - Home",
+    "SoT Against - Home",
+    "Save% - Home",
+    "Clean Sheet - Home",
+    "PK Allowed - Home",
+    "# Defensive Actions OPA - Home",
+    "Live Passes - Home",
+    "Passes Completed - Home",
+    "Passes Under Pressure - Home",
+    "Ground Passes - Home",
+    "High Passes - Home",
+    "Shot-Creating Actions - Home",
+    "Presses (Applied) - Home",
+    "Successful Dribbles - Home",
+    "Red Cards - Home",
+    "Yellow Cards - Home",
+    "Fouls - Home",
+    "Own Goals - Home",
+    "Aerial Battles Won (%) - Home",
+    "GF - Home",
+    "GA - Home",
+    "Possession - Home",
+    "Shots - Away",
+    "SoT% - Away",
+    "G/SoT - Away",
+    "Avg. Distance of Shots - Away",
+    "FK Shots - Away",
+    "PK - Away",
+    "SoT Against - Away",
+    "Save% - Away",
+    "Clean Sheet - Away",
+    "PK Allowed - Away",
+    "# Defensive Actions OPA - Away",
+    "Live Passes - Away",
+    "Passes Completed - Away",
+    "Passes Under Pressure - Away",
+    "Ground Passes - Away",
+    "High Passes - Away",
+    "Shot-Creating Actions - Away",
+    "Presses (Applied) - Away",
+    "Successful Dribbles - Away",
+    "Red Cards - Away",
+    "Yellow Cards - Away",
+    "Fouls - Away",
+    "Own Goals - Away",
+    "Aerial Battles Won (%) - Away",
+    "GF - Away",
+    "GA - Away",
+    "Possession - Away",
+    "Home Team",
+    "Away Team",
+    "Hour",
+    "Day of Week",
+    "Month"
+  ],
+  "walsh_2122_second_half_default_rf": {
+    "matches": 197,
+    "home_win_rate": 0.4365482233502538,
+    "always_not_home": 0.5634517766497462,
+    "always_home": 0.4365482233502538,
+    "accuracy": 0.6294416243654822,
+    "precision": 0.6101694915254238,
+    "recall": 0.4186046511627907,
+    "confusion": [
+      [
+        88,
+        23
+      ],
+      [
+        50,
+        36
+      ]
+    ]
+  },
+  "walsh_2122_second_half_their_tuned_rf": {
+    "matches": 197,
+    "home_win_rate": 0.4365482233502538,
+    "always_not_home": 0.5634517766497462,
+    "always_home": 0.4365482233502538,
+    "accuracy": 0.6548223350253807,
+    "precision": 0.6607142857142857,
+    "recall": 0.43023255813953487,
+    "confusion": [
+      [
+        92,
+        19
+      ],
+      [
+        49,
+        37
+      ]
+    ]
+  },
+  "walsh_2223_early_their_tuned_rf": {
+    "matches": 37,
+    "home_win_rate": 0.5135135135135135,
+    "always_not_home": 0.4864864864864865,
+    "always_home": 0.5135135135135135,
+    "accuracy": 0.7027027027027027,
+    "precision": 0.9,
+    "recall": 0.47368421052631576,
+    "confusion": [
+      [
+        17,
+        1
+      ],
+      [
+        10,
+        9
+      ]
+    ]
+  },
+  "walsh_2223_dates": {
+    "min": "2022-08-27",
+    "max": "2022-09-18",
+    "matches": 37
+  },
+  "walsh_2223_early_default_rf": {
+    "matches": 37,
+    "home_win_rate": 0.5135135135135135,
+    "always_not_home": 0.4864864864864865,
+    "always_home": 0.5135135135135135,
+    "accuracy": 0.6216216216216216,
+    "precision": 0.6666666666666666,
+    "recall": 0.5263157894736842,
+    "confusion": [
+      [
+        13,
+        5
+      ],
+      [
+        9,
+        10
+      ]
+    ]
+  },
+  "our_2526_binary_rf": {
+    "matches": 380,
+    "home_win_rate": 0.4263157894736842,
+    "always_not_home": 0.5736842105263158,
+    "always_home": 0.4263157894736842,
+    "accuracy": 0.6342105263157894,
+    "precision": 0.5761589403973509,
+    "recall": 0.5370370370370371,
+    "confusion": [
+      [
+        154,
+        64
+      ],
+      [
+        75,
+        87
+      ]
+    ]
+  },
+  "our_2526_odds_binary": {
+    "matches": 380,
+    "home_win_rate": 0.4263157894736842,
+    "always_not_home": 0.5736842105263158,
+    "always_home": 0.4263157894736842,
+    "accuracy": 0.6078947368421053,
+    "precision": 0.5265306122448979,
+    "recall": 0.7962962962962963,
+    "confusion": [
+      [
+        102,
+        116
+      ],
+      [
+        33,
+        129
+      ]
+    ]
+  },
+  "our_2526_always_not_home": {
+    "matches": 380,
+    "home_win_rate": 0.4263157894736842,
+    "always_not_home": 0.5736842105263158,
+    "always_home": 0.4263157894736842,
+    "accuracy": 0.5736842105263158,
+    "precision": 0.0,
+    "recall": 0.0,
+    "confusion": [
+      [
+        218,
+        0
+      ],
+      [
+        162,
+        0
+      ]
+    ]
+  },
+  "our_2526_three_class_home_rate": 0.4263157894736842,
+  "our_2526_draw_rate": 0.2736842105263158,
+  "our_2526_away_rate": 0.3,
+  "our_2526_always_home_three_class": 0.4263157894736842,
+  "our_2526_binary_rf_mapped_to_three_class": 0.45526315789473687
+}

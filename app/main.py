@@ -18,7 +18,8 @@ from app.analytics import (
     season_context,
     season_trends,
 )
-from app.models import predict_matches, predict_players, train_player_model
+from app.models import predict_players, train_player_model
+from app.season_predictions import evaluate_current_season
 from app.store import load_from_disk, refresh_from_api, snapshot, start_refresh_loop
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -124,7 +125,9 @@ async def trends_page(request: Request):
 async def matches_page(request: Request):
     data = snapshot()
     context = page_context(request, "matches")
-    context["predictions"] = predict_matches(data["bootstrap"], data["fixtures"], context["next_gw"])
+    report = evaluate_current_season(data["bootstrap"], data["fixtures"])
+    context["season_metrics"] = report["season_metrics"]
+    context["gameweeks"] = report["gameweeks"]
     return templates.TemplateResponse("matches.html", context)
 
 

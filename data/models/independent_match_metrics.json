@@ -1,0 +1,132 @@
+{
+  "method": "independent_match_records_gw_na",
+  "train_seasons": [
+    "1920",
+    "2021",
+    "2122",
+    "2223",
+    "2324",
+    "2425"
+  ],
+  "test_season": "2526",
+  "gw1_3_lag_na_share": 1.0,
+  "odds_blend_weight": 1.0,
+  "baseline_test": {
+    "result_accuracy": 0.4263157894736842,
+    "home_goals_mae": 0.9964681440443213,
+    "away_goals_mae": 0.8958448753462602,
+    "exact_score_accuracy": 0.12368421052631579,
+    "matches": 380,
+    "majority_result": "H"
+  },
+  "test": {
+    "lag_only_result_from_goals": {
+      "result_accuracy": 0.4394736842105263,
+      "home_goals_mae": 1.0055240955783153,
+      "away_goals_mae": 0.9018170154930815,
+      "exact_score_accuracy": 0.10526315789473684,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.6078947368421053,
+        "D": 0.0,
+        "A": 0.39210526315789473
+      }
+    },
+    "previous_plus_lags_result_from_goals": {
+      "result_accuracy": 0.4710526315789474,
+      "home_goals_mae": 0.9627764302994293,
+      "away_goals_mae": 0.8868280925078026,
+      "exact_score_accuracy": 0.1,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.631578947368421,
+        "D": 0.0,
+        "A": 0.3684210526315789
+      }
+    },
+    "previous_plus_lags_odds_result_from_goals": {
+      "result_accuracy": 0.48947368421052634,
+      "home_goals_mae": 0.9547246225950315,
+      "away_goals_mae": 0.8714571506709253,
+      "exact_score_accuracy": 0.11052631578947368,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.6210526315789474,
+        "D": 0.002631578947368421,
+        "A": 0.3763157894736842
+      }
+    },
+    "previous_plus_lags_odds_classifier": {
+      "result_accuracy": 0.4842105263157895,
+      "home_goals_mae": 0.9547246225950315,
+      "away_goals_mae": 0.8714571506709253,
+      "exact_score_accuracy": 0.11052631578947368,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.618421052631579,
+        "D": 0.07368421052631578,
+        "A": 0.3078947368421053
+      }
+    },
+    "odds_boosting_result_from_goals": {
+      "result_accuracy": 0.4842105263157895,
+      "home_goals_mae": 0.9466946204855662,
+      "away_goals_mae": 0.8695320179171379,
+      "exact_score_accuracy": 0.14473684210526316,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.6368421052631579,
+        "D": 0.0,
+        "A": 0.3631578947368421
+      }
+    },
+    "odds_favourite": {
+      "result_accuracy": 0.49473684210526314,
+      "home_goals_mae": 0.9220082995817943,
+      "away_goals_mae": 0.8416011109906839,
+      "exact_score_accuracy": 0.10526315789473684,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.6447368421052632,
+        "D": 0.0,
+        "A": 0.35526315789473684
+      }
+    },
+    "two_regime_result_from_goals": {
+      "result_accuracy": 0.49736842105263157,
+      "home_goals_mae": 0.9428507505942617,
+      "away_goals_mae": 0.8726574207868282,
+      "exact_score_accuracy": 0.11052631578947368,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.6394736842105263,
+        "D": 0.0,
+        "A": 0.3605263157894737
+      }
+    },
+    "two_regime_classifier": {
+      "result_accuracy": 0.45789473684210524,
+      "home_goals_mae": 0.9428507505942617,
+      "away_goals_mae": 0.8726574207868282,
+      "exact_score_accuracy": 0.11052631578947368,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.5736842105263158,
+        "D": 0.10789473684210527,
+        "A": 0.31842105263157894
+      }
+    },
+    "odds_blend_classifier": {
+      "result_accuracy": 0.49473684210526314,
+      "home_goals_mae": 0.9547246225950315,
+      "away_goals_mae": 0.8714571506709253,
+      "exact_score_accuracy": 0.11052631578947368,
+      "matches": 380,
+      "predicted_result_mix": {
+        "H": 0.6447368421052632,
+        "D": 0.0,
+        "A": 0.35526315789473684
+      }
+    }
+  }
+}

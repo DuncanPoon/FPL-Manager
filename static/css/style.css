@@ -113,13 +113,29 @@ th { color: var(--gold); font-weight: 600; font-size: 13px; }
 .pill-D { background: #6d6244; }
 .pill-L { background: #7a332c; }
 
-.split-grid, .match-grid {
+.split-grid, .match-grid, .metric-grid {
   display: grid;
   gap: 16px;
   margin-top: 16px;
 }
 .split-grid { grid-template-columns: repeat(4, 1fr); }
 .match-grid { grid-template-columns: repeat(2, 1fr); }
+.metric-grid { grid-template-columns: repeat(3, 1fr); }
+.metric-card strong {
+  display: block;
+  margin: 10px 0 6px;
+  font-family: Fraunces, serif;
+  font-size: 36px;
+  color: var(--gold);
+}
+.metric-card span { color: var(--muted); }
+.gameweek-block { margin-top: 16px; }
+.gameweek-block h3 { margin-bottom: 8px; }
+.inner-table { margin-top: 12px; }
+.inner-table table { min-width: 640px; }
+.hit { color: var(--green); font-weight: 700; }
+.miss { color: var(--red); }
+.table-wrap a { color: var(--gold); text-decoration: none; }
 .captains { grid-template-columns: repeat(5, 1fr); }
 
 .card { padding: 18px; }
@@ -163,6 +179,6 @@ th { color: var(--gold); font-weight: 600; font-size: 13px; }
 
 @media (max-width: 900px) {
   .site-header, .scoreline { display: block; }
-  .split-grid, .match-grid, .captains { grid-template-columns: 1fr; }
+  .split-grid, .match-grid, .metric-grid, .captains { grid-template-columns: 1fr; }
   .hero h2 { font-size: 28px; }
 }

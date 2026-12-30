@@ -19,7 +19,8 @@ from app.analytics import (  # noqa: E402
     season_trends,
 )
 from app.main import format_utc  # noqa: E402
-from app.models import predict_matches, predict_players, train_player_model  # noqa: E402
+from app.models import predict_players, train_player_model  # noqa: E402
+from app.season_predictions import evaluate_current_season  # noqa: E402
 from app.store import load_from_disk, refresh_from_api, snapshot  # noqa: E402
 
 DOCS = PROJECT_ROOT / "docs"
@@ -94,9 +95,9 @@ def main() -> None:
 
     matches_ctx = static_context("matches")
     matches_ctx.pop("data")
-    matches_ctx["predictions"] = predict_matches(
-        data["bootstrap"], data["fixtures"], matches_ctx["next_gw"]
-    )
+    report = evaluate_current_season(data["bootstrap"], data["fixtures"])
+    matches_ctx["season_metrics"] = report["season_metrics"]
+    matches_ctx["gameweeks"] = report["gameweeks"]
 
     players_ctx = static_context("players")
     players_ctx.pop("data")

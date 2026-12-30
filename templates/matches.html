@@ -3,32 +3,91 @@
 {% block content %}
 <section class="hero">
   <p class="eyebrow">Page 4</p>
-  <h2>Predicted scores for Gameweek {{ next_gw }}</h2>
-  <p>A Poisson model estimates each side’s expected goals from home and away attack and defence, then picks the most likely scoreline.</p>
+  <h2>2026/27 prediction results by gameweek</h2>
+  <p>Each finished match is scored with three indicators: match result accuracy, home-goal success, and away-goal success. A goal prediction is successful when the predicted goal count equals the actual goal count.</p>
 </section>
 
-<section class="match-grid">
-  {% for match in predictions %}
-  <article class="card match-card">
-    <p class="kickoff">{{ match.kickoff_time | utc }}</p>
-    <div class="scoreline">
-      <div>
-        <strong>{{ match.home }}</strong>
-        <span>xG {{ match.expected_home_goals }}</span>
-      </div>
-      <div class="score">{{ match.predicted_home }} – {{ match.predicted_away }}</div>
-      <div>
-        <strong>{{ match.away }}</strong>
-        <span>xG {{ match.expected_away_goals }}</span>
-      </div>
-    </div>
-    <div class="prob-row">
-      <span>Home {{ match.home_win_pct }}%</span>
-      <span>Draw {{ match.draw_pct }}%</span>
-      <span>Away {{ match.away_win_pct }}%</span>
-    </div>
-    <p class="muted">Most likely score chance: {{ match.score_probability }}%</p>
+<section class="metric-grid">
+  <article class="card metric-card">
+    <p class="eyebrow">Match result accuracy</p>
+    <strong>{{ season_metrics.result_accuracy }}%</strong>
+    <span>{{ season_metrics.result_hits }} / {{ season_metrics.matches }} matches</span>
   </article>
-  {% endfor %}
+  <article class="card metric-card">
+    <p class="eyebrow">Home goal success</p>
+    <strong>{{ season_metrics.home_goal_success }}%</strong>
+    <span>{{ season_metrics.home_goal_hits }} / {{ season_metrics.matches }} matches</span>
+  </article>
+  <article class="card metric-card">
+    <p class="eyebrow">Away goal success</p>
+    <strong>{{ season_metrics.away_goal_success }}%</strong>
+    <span>{{ season_metrics.away_goal_hits }} / {{ season_metrics.matches }} matches</span>
+  </article>
 </section>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Gameweek</th>
+        <th>Scored matches</th>
+        <th>Result accuracy</th>
+        <th>Home goal success</th>
+        <th>Away goal success</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for week in gameweeks %}
+      <tr>
+        <td><a href="#gw-{{ week.gameweek }}">GW {{ week.gameweek }}</a></td>
+        <td>{{ week.metrics.matches }}</td>
+        <td class="pts">{% if week.metrics.result_accuracy is not none %}{{ week.metrics.result_accuracy }}%{% else %}—{% endif %}</td>
+        <td>{% if week.metrics.home_goal_success is not none %}{{ week.metrics.home_goal_success }}%{% else %}—{% endif %}</td>
+        <td>{% if week.metrics.away_goal_success is not none %}{{ week.metrics.away_goal_success }}%{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% for week in gameweeks %}
+<section class="card gameweek-block" id="gw-{{ week.gameweek }}">
+  <h3>Gameweek {{ week.gameweek }}</h3>
+  <p class="muted">
+    {% if week.metrics.matches %}
+    Result {{ week.metrics.result_accuracy }}% · Home goals {{ week.metrics.home_goal_success }}% · Away goals {{ week.metrics.away_goal_success }}%
+    {% else %}
+    Predictions for matches still to play
+    {% endif %}
+  </p>
+  <div class="table-wrap inner-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Match</th>
+          <th>Predicted result</th>
+          <th>Actual result</th>
+          <th>Predicted score</th>
+          <th>Actual score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for match in week.matches %}
+        <tr>
+          <td>{{ match.home }} vs {{ match.away }}</td>
+          <td class="{% if match.finished %}{{ 'hit' if match.result_hit else 'miss' }}{% endif %}">{{ match.predicted_result_label }}</td>
+          <td>{% if match.finished %}{{ match.actual_result_label }}{% else %}Upcoming{% endif %}</td>
+          <td>
+            <span class="{% if match.finished %}{{ 'hit' if match.home_goal_hit else 'miss' }}{% endif %}">{{ match.predicted_home_goals }}</span>
+            –
+            <span class="{% if match.finished %}{{ 'hit' if match.away_goal_hit else 'miss' }}{% endif %}">{{ match.predicted_away_goals }}</span>
+          </td>
+          <td>{% if match.finished %}{{ match.actual_home_goals }} – {{ match.actual_away_goals }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endfor %}
 {% endblock %}
