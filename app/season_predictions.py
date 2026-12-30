@@ -12,6 +12,8 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 
 from app.analytics import team_lookup
+from app.fpl_lineup import CACHE as LINEUP_CACHE
+from app.fpl_lineup import FPL_LINEUP_FEATURES, attach_lineup_features
 from app.match_ml import (
     LAG3_FEATURE_COLUMNS,
     UPDATED_FEATURE_COLUMNS,
@@ -25,11 +27,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 HIST = PROJECT_ROOT / "data" / "historical"
 TRAIN_SEASONS = ["1617", "1718", "1819", "1920", "2021", "2122", "2223", "2324", "2425", "2526"]
 CURRENT_SEASON = "2627"
+CHANGE_FEATURES = {"home_xi_changes", "away_xi_changes", "xi_changes_diff"}
 FEATURE_COLUMNS = list(
     dict.fromkeys(
         UPDATED_FEATURE_COLUMNS
         + LAG3_FEATURE_COLUMNS
         + ["odds_home_prob", "odds_draw_prob", "odds_away_prob"]
+        + [column for column in FPL_LINEUP_FEATURES if column not in CHANGE_FEATURES]
     )
 )
 
@@ -92,11 +96,12 @@ def build_merged_features(matches: pd.DataFrame) -> pd.DataFrame:
     records = build_independent_match_table(matches)
     previous = build_feature_table(matches)
     extra = [column for column in UPDATED_FEATURE_COLUMNS if column not in records.columns]
-    return records.merge(
+    merged = records.merge(
         previous[["season", "date", "home_team", "away_team"] + extra],
         on=["season", "date", "home_team", "away_team"],
         how="left",
     )
+    return attach_lineup_features(merged)
 
 
 def _fixture_has_score(fixture: dict[str, Any]) -> bool:
@@ -189,6 +194,7 @@ def evaluate_current_season(bootstrap: dict[str, Any], fixtures: list[dict[str, 
             str(len(fixtures)),
             str(sum(1 for fixture in fixtures if _fixture_has_score(fixture))),
             str(max((fixture.get("event") or 0) for fixture in fixtures)),
+            str(LINEUP_CACHE.stat().st_mtime if LINEUP_CACHE.exists() else 0),
         ]
     )
     if _REPORT_CACHE["key"] == cache_key and _REPORT_CACHE["report"] is not None:
@@ -261,7 +267,7 @@ def evaluate_current_season(bootstrap: dict[str, Any], fixtures: list[dict[str, 
         )
 
     report = {
-        "model": "random_forest",
+        "model": "random_forest_depth8_starting_xi",
         "train_seasons": TRAIN_SEASONS,
         "season": "2026/27",
         "indicators": [

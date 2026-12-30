@@ -4,7 +4,7 @@
 <section class="hero">
   <p class="eyebrow">Page 4</p>
   <h2>2026/27 prediction results by gameweek</h2>
-  <p>Each finished match is scored with three indicators: match result accuracy, home-goal success, and away-goal success. A goal prediction is successful when the predicted goal count equals the actual goal count.</p>
+  <p>The random forest is trained on 2016/17 to 2025/26 and scored only on 2026/27. Each finished match uses three indicators: match result accuracy, home-goal success, and away-goal success. A goal prediction is successful when the predicted goal count equals the actual goal count. The model uses the original match variables plus the released starting XI, including FPL player value, value trend, and lagged player form.</p>
 </section>
 
 <section class="metric-grid">
@@ -25,69 +25,91 @@
   </article>
 </section>
 
-<div class="table-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th>Gameweek</th>
-        <th>Scored matches</th>
-        <th>Result accuracy</th>
-        <th>Home goal success</th>
-        <th>Away goal success</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for week in gameweeks %}
-      <tr>
-        <td><a href="#gw-{{ week.gameweek }}">GW {{ week.gameweek }}</a></td>
-        <td>{{ week.metrics.matches }}</td>
-        <td class="pts">{% if week.metrics.result_accuracy is not none %}{{ week.metrics.result_accuracy }}%{% else %}—{% endif %}</td>
-        <td>{% if week.metrics.home_goal_success is not none %}{{ week.metrics.home_goal_success }}%{% else %}—{% endif %}</td>
-        <td>{% if week.metrics.away_goal_success is not none %}{{ week.metrics.away_goal_success }}%{% else %}—{% endif %}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-
-{% for week in gameweeks %}
-<section class="card gameweek-block" id="gw-{{ week.gameweek }}">
-  <h3>Gameweek {{ week.gameweek }}</h3>
-  <p class="muted">
-    {% if week.metrics.matches %}
-    Result {{ week.metrics.result_accuracy }}% · Home goals {{ week.metrics.home_goal_success }}% · Away goals {{ week.metrics.away_goal_success }}%
-    {% else %}
-    Predictions for matches still to play
-    {% endif %}
-  </p>
-  <div class="table-wrap inner-table">
-    <table>
-      <thead>
-        <tr>
-          <th>Match</th>
-          <th>Predicted result</th>
-          <th>Actual result</th>
-          <th>Predicted score</th>
-          <th>Actual score</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for match in week.matches %}
-        <tr>
-          <td>{{ match.home }} vs {{ match.away }}</td>
-          <td class="{% if match.finished %}{{ 'hit' if match.result_hit else 'miss' }}{% endif %}">{{ match.predicted_result_label }}</td>
-          <td>{% if match.finished %}{{ match.actual_result_label }}{% else %}Upcoming{% endif %}</td>
-          <td>
-            <span class="{% if match.finished %}{{ 'hit' if match.home_goal_hit else 'miss' }}{% endif %}">{{ match.predicted_home_goals }}</span>
-            –
-            <span class="{% if match.finished %}{{ 'hit' if match.away_goal_hit else 'miss' }}{% endif %}">{{ match.predicted_away_goals }}</span>
-          </td>
-          <td>{% if match.finished %}{{ match.actual_home_goals }} – {{ match.actual_away_goals }}{% else %}—{% endif %}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+<section class="card gw-carousel" id="gw-carousel">
+  <div class="gw-nav">
+    <button class="gw-arrow" id="gw-prev" type="button" aria-label="Previous gameweek">◀</button>
+    <div class="gw-heading">
+      <p class="eyebrow">Gameweek prediction result</p>
+      <h3 id="gw-title">Gameweek {{ gameweeks[-1].gameweek if gameweeks else "" }}</h3>
+      <p class="muted" id="gw-meta"></p>
+    </div>
+    <button class="gw-arrow" id="gw-next" type="button" aria-label="Next gameweek">▶</button>
   </div>
+
+  {% for week in gameweeks %}
+  <div class="gw-panel" data-gameweek="{{ week.gameweek }}" data-matches="{{ week.metrics.matches }}" data-result="{{ week.metrics.result_accuracy if week.metrics.result_accuracy is not none else '' }}" data-home="{{ week.metrics.home_goal_success if week.metrics.home_goal_success is not none else '' }}" data-away="{{ week.metrics.away_goal_success if week.metrics.away_goal_success is not none else '' }}" {% if not loop.last %}hidden{% endif %}>
+    <div class="table-wrap inner-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Match</th>
+            <th>Predicted result</th>
+            <th>Actual result</th>
+            <th>Predicted score</th>
+            <th>Actual score</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for match in week.matches %}
+          <tr>
+            <td>{{ match.home }} vs {{ match.away }}</td>
+            <td class="{% if match.finished %}{{ 'hit' if match.result_hit else 'miss' }}{% endif %}">{{ match.predicted_result_label }}</td>
+            <td>{% if match.finished %}{{ match.actual_result_label }}{% else %}Upcoming{% endif %}</td>
+            <td>
+              <span class="{% if match.finished %}{{ 'hit' if match.home_goal_hit else 'miss' }}{% endif %}">{{ match.predicted_home_goals }}</span>
+              –
+              <span class="{% if match.finished %}{{ 'hit' if match.away_goal_hit else 'miss' }}{% endif %}">{{ match.predicted_away_goals }}</span>
+            </td>
+            <td>{% if match.finished %}{{ match.actual_home_goals }} – {{ match.actual_away_goals }}{% else %}—{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
 </section>
-{% endfor %}
+{% endblock %}
+{% block scripts %}
+<script>
+  (function () {
+    const panels = Array.from(document.querySelectorAll(".gw-panel"));
+    const title = document.getElementById("gw-title");
+    const meta = document.getElementById("gw-meta");
+    const prev = document.getElementById("gw-prev");
+    const next = document.getElementById("gw-next");
+    if (!panels.length) return;
+
+    let index = panels.length - 1;
+
+    function render() {
+      panels.forEach(function (panel, panelIndex) {
+        panel.hidden = panelIndex !== index;
+      });
+      const panel = panels[index];
+      title.textContent = "Gameweek " + panel.dataset.gameweek;
+      if (panel.dataset.matches && panel.dataset.matches !== "0") {
+        meta.textContent = "Result " + panel.dataset.result + "% · Home goals " + panel.dataset.home + "% · Away goals " + panel.dataset.away + "%";
+      } else {
+        meta.textContent = "Predictions for matches still to play";
+      }
+      prev.disabled = index === 0;
+      next.disabled = index === panels.length - 1;
+    }
+
+    prev.addEventListener("click", function () {
+      if (index > 0) {
+        index -= 1;
+        render();
+      }
+    });
+    next.addEventListener("click", function () {
+      if (index < panels.length - 1) {
+        index += 1;
+        render();
+      }
+    });
+    render();
+  })();
+</script>
 {% endblock %}
