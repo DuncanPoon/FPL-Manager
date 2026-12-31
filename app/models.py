@@ -12,7 +12,7 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error
 from sklearn.preprocessing import StandardScaler
 
-from app.analytics import POSITIONS, STATUS_LABELS, _to_float, player_lookup, team_lookup
+from app.analytics import POSITIONS, STATUS_LABELS, _to_float, fixture_is_complete, player_lookup, team_lookup
 
 FEATURE_COLUMNS = [
     "avg_points_5",
@@ -48,7 +48,7 @@ def predict_matches(
     finished = [
         fixture
         for fixture in fixtures
-        if fixture.get("finished") and fixture.get("team_h_score") is not None
+        if fixture_is_complete(fixture)
     ]
     if not finished:
         return []

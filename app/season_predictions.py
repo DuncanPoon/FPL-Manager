@@ -216,16 +216,16 @@ def evaluate_current_season(bootstrap: dict[str, Any], fixtures: list[dict[str, 
     lookup = _gameweek_lookup(bootstrap, fixtures)
     scored_rows = _predict_rows(current, home_model, away_model, result_model, lookup, scored=True)
 
-    current_events = [
+    open_events = [
         int(fixture["event"])
         for fixture in fixtures
-        if fixture.get("event") and not fixture.get("finished")
+        if fixture.get("event") and not _fixture_has_score(fixture)
     ]
-    current_event = min(current_events) if current_events else None
+    next_event = min(open_events) if open_events else None
     unfinished = [
         fixture
         for fixture in fixtures
-        if fixture.get("event") == current_event and not _fixture_has_score(fixture)
+        if fixture.get("event") == next_event and not _fixture_has_score(fixture)
     ]
     upcoming_rows: list[dict[str, Any]] = []
     if unfinished:

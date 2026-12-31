@@ -43,7 +43,7 @@ _cache: dict[str, Any] = {"model": None, "model_key": None}
 
 
 def _model_key(data: dict[str, Any]) -> str:
-    context = season_context(data["bootstrap"])
+    context = season_context(data["bootstrap"], data["fixtures"])
     return f"{context['last_finished']['id']}:{data['loaded_at']}:{len(data['histories'])}"
 
 
@@ -57,8 +57,8 @@ def get_trained_model(data: dict[str, Any]) -> dict[str, Any]:
 
 def page_context(request: Request, current_page: str) -> dict[str, Any]:
     data = snapshot()
-    context = season_context(data["bootstrap"])
-    next_event = context["next"] or context["current"]
+    context = season_context(data["bootstrap"], data["fixtures"])
+    next_event = context["next_open"]
     return {
         "request": request,
         "loaded_at": data["loaded_at"],
@@ -145,13 +145,13 @@ async def players_page(request: Request):
 @app.get("/api/health")
 async def health():
     data = snapshot()
-    context = season_context(data["bootstrap"])
+    context = season_context(data["bootstrap"], data["fixtures"])
     return {
         "ok": True,
         "loaded_at": data["loaded_at"],
         "refreshed_at": data["refreshed_at"],
         "last_finished_gw": context["last_finished"]["id"],
-        "next_gw": (context["next"] or context["current"])["id"],
+        "next_gw": context["next_open"]["id"],
         "players": len(data["bootstrap"]["elements"]),
         "histories": len(data["histories"]),
     }

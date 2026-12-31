@@ -29,8 +29,8 @@ TEMPLATES = PROJECT_ROOT / "templates"
 
 def static_context(current_page: str) -> dict:
     data = snapshot()
-    context = season_context(data["bootstrap"])
-    next_event = context["next"] or context["current"]
+    context = season_context(data["bootstrap"], data["fixtures"])
+    next_event = context["next_open"]
     return {
         "data": data,
         "loaded_at": data["loaded_at"],
@@ -53,7 +53,11 @@ def static_context(current_page: str) -> dict:
 def main() -> None:
     load_from_disk()
     try:
+        previous_complete = season_context(snapshot()["bootstrap"], snapshot()["fixtures"])["last_finished"]["id"]
         refresh_from_api(include_histories=False)
+        current_complete = season_context(snapshot()["bootstrap"], snapshot()["fixtures"])["last_finished"]["id"]
+        if current_complete > previous_complete:
+            refresh_from_api(include_histories=True)
     except Exception as exc:  # noqa: BLE001
         print(f"Refresh failed, building from cached snapshot: {exc}")
 

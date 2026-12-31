@@ -115,6 +115,12 @@ def refresh_from_api(include_histories: bool = False) -> dict[str, Any]:
     live_ids = {current["id"]}
     if nxt:
         live_ids.add(nxt["id"])
+    scored_events = {
+        int(fixture["event"])
+        for fixture in fixtures
+        if fixture.get("event") and fixture.get("team_h_score") is not None
+    }
+    live_ids.update(scored_events)
     finished_ids = [event["id"] for event in bootstrap["events"] if event.get("finished")]
     live_ids.update(finished_ids)
 
@@ -154,17 +160,13 @@ def start_refresh_loop() -> None:
         while True:
             time.sleep(REFRESH_SECONDS)
             try:
-                previous_finished = {
-                    event["id"]
-                    for event in snapshot()["bootstrap"]["events"]
-                    if event.get("finished")
-                }
+                from app.analytics import completed_gameweek_ids
+
+                previous = snapshot()
+                previous_finished = set(completed_gameweek_ids(previous["bootstrap"], previous["fixtures"]))
                 refresh_from_api(include_histories=False)
-                current_finished = {
-                    event["id"]
-                    for event in snapshot()["bootstrap"]["events"]
-                    if event.get("finished")
-                }
+                current = snapshot()
+                current_finished = set(completed_gameweek_ids(current["bootstrap"], current["fixtures"]))
                 if current_finished - previous_finished:
                     refresh_from_api(include_histories=True)
             except Exception as exc:  # noqa: BLE001 - keep the site alive if FPL is down

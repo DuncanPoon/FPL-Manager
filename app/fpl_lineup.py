@@ -461,12 +461,15 @@ def _cache_is_fresh() -> bool:
     if not CACHE.exists():
         return False
     cache_mtime = CACHE.stat().st_mtime
-    watched = [
-        RAW / "fixtures.json",
-        RAW / "bootstrap-static.json",
-        RAW / "event-live" / "event-18-live.json",
-        RAW / "event-live" / "event-19-live.json",
-    ]
+    watched = [RAW / "fixtures.json", RAW / "bootstrap-static.json"]
+    live_dir = RAW / "event-live"
+    if live_dir.exists():
+        watched.extend(live_dir.glob("event-*-live.json"))
+    history_dir = RAW / "element-summary"
+    if history_dir.exists():
+        newest_history = max((path.stat().st_mtime for path in history_dir.glob("*.json")), default=0)
+        if newest_history > cache_mtime:
+            return False
     return all((not path.exists()) or path.stat().st_mtime <= cache_mtime for path in watched)
 
 

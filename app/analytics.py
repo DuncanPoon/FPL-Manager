@@ -31,17 +31,61 @@ def player_lookup(bootstrap: dict[str, Any]) -> dict[int, dict[str, Any]]:
     return {player["id"]: player for player in bootstrap["elements"]}
 
 
-def season_context(bootstrap: dict[str, Any]) -> dict[str, Any]:
+def fixture_has_score(fixture: dict[str, Any]) -> bool:
+    return fixture.get("team_h_score") is not None and fixture.get("team_a_score") is not None
+
+
+def fixture_is_complete(fixture: dict[str, Any]) -> bool:
+    return fixture_has_score(fixture) and bool(
+        fixture.get("finished") or fixture.get("finished_provisional") or fixture.get("started")
+    )
+
+
+def completed_gameweek_ids(bootstrap: dict[str, Any], fixtures: list[dict[str, Any]] | None = None) -> list[int]:
+    finished = {int(event["id"]) for event in bootstrap["events"] if event.get("finished")}
+    if fixtures:
+        by_event: dict[int, list[dict[str, Any]]] = {}
+        for fixture in fixtures:
+            event_id = fixture.get("event")
+            if event_id:
+                by_event.setdefault(int(event_id), []).append(fixture)
+        for event_id, rows in by_event.items():
+            if rows and all(fixture_is_complete(fixture) for fixture in rows):
+                finished.add(event_id)
+    return sorted(finished)
+
+
+def next_open_gameweek(bootstrap: dict[str, Any], fixtures: list[dict[str, Any]]) -> dict[str, Any]:
+    events = {int(event["id"]): event for event in bootstrap["events"]}
+    open_ids = sorted(
+        {
+            int(fixture["event"])
+            for fixture in fixtures
+            if fixture.get("event") and not fixture_has_score(fixture)
+        }
+    )
+    if open_ids:
+        return events[open_ids[0]]
+    nxt = next((event for event in bootstrap["events"] if event.get("is_next")), None)
+    current = next(event for event in bootstrap["events"] if event.get("is_current"))
+    return nxt or current
+
+
+def season_context(bootstrap: dict[str, Any], fixtures: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     events = bootstrap["events"]
     current = next(event for event in events if event["is_current"])
     nxt = next((event for event in events if event["is_next"]), None)
     previous = next((event for event in events if event["is_previous"]), None)
-    last_finished = max((event for event in events if event.get("finished")), key=lambda event: event["id"])
+    completed_ids = completed_gameweek_ids(bootstrap, fixtures)
+    last_finished_id = completed_ids[-1] if completed_ids else current["id"]
+    last_finished = next(event for event in events if event["id"] == last_finished_id)
+    next_open = next_open_gameweek(bootstrap, fixtures) if fixtures is not None else (nxt or current)
     return {
         "current": current,
         "next": nxt,
         "previous": previous,
         "last_finished": last_finished,
+        "next_open": next_open,
         "total_managers": bootstrap.get("total_players"),
     }
 
@@ -69,7 +113,7 @@ def league_standings(bootstrap: dict[str, Any], fixtures: list[dict[str, Any]]) 
     finished = [
         fixture
         for fixture in fixtures
-        if fixture.get("finished") and fixture.get("team_h_score") is not None
+        if fixture_is_complete(fixture)
     ]
     finished.sort(key=lambda fixture: (fixture.get("event") or 0, fixture.get("kickoff_time") or ""))
 

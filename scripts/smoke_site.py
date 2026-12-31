@@ -9,9 +9,9 @@ from app.store import load_from_disk, snapshot
 def main() -> None:
     load_from_disk()
     data = snapshot()
-    context = season_context(data["bootstrap"])
+    context = season_context(data["bootstrap"], data["fixtures"])
     last_gw = context["last_finished"]["id"]
-    next_gw = (context["next"] or context["current"])["id"]
+    next_gw = context["next_open"]["id"]
 
     standings = league_standings(data["bootstrap"], data["fixtures"])
     print("Standings leader:", standings[0]["name"], standings[0]["points"], "pts", "played", standings[0]["played"])
